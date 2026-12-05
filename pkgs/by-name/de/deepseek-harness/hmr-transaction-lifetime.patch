@@ -1,0 +1,87 @@
+--- a/packages/boot/hmr/src/index.ts
++++ b/packages/boot/hmr/src/index.ts
+@@ -252,7 +252,7 @@
+   /** Stashed file changes waiting to be processed */
+   private stashed = new Set<string>()
+   private operations: Promise<unknown> = Promise.resolve()
+-  private readonly executing = new AsyncLocalStorage<boolean>()
++  private readonly executing = new AsyncLocalStorage<{ active: boolean }>()
+   private applicationReady: Promise<boolean> = Promise.resolve(true)
+   private closing = false
+   private readonly configPaths = new Set<string>()
+@@ -266,10 +266,16 @@
+    * @returns The operation result after its asynchronous work completes.
+    */
+   runExclusive<T>(operation: () => Promise<T>): Promise<T> {
+-    if (this.executing.getStore()) return Promise.reject(new Error('HMR transactions cannot be nested'))
++    if (this.executing.getStore()?.active) return Promise.reject(new Error('HMR transactions cannot be nested'))
+     const task = this.operations.then(async () => {
+       if (this.closing) throw new Error('HMR is disposed')
+-      return this.executing.run(true, operation)
++      const token = { active: true }
++      try {
++        return await this.executing.run(token, operation)
++      } finally {
++        // Plugin activation can create callbacks that retain this async context.
++        token.active = false
++      }
+     })
+     this.operations = task.catch(() => {})
+     return task
+@@ -292,7 +298,7 @@
+     for (const path of paths) this.configPaths.add(path)
+     try {
+       const dispose = await this.executing.exit(() => watchExactConfig(
+-        this.ownerContext, filename, this.config, () => this.runReload(refresh), () => this.executing.getStore() === true,
++        this.ownerContext, filename, this.config, () => this.runReload(refresh), () => this.executing.getStore()?.active === true,
+       ))
+       return async () => {
+         await dispose()
+@@ -360,7 +366,7 @@
+       this.closing = true
+       await this.watcher?.close()
+       // A configuration reload may remove its own HMR entry.
+-      if (!this.executing.getStore()) await this.operations
++      if (!this.executing.getStore()?.active) await this.operations
+       this.manifests.dispose()
+     }
+
+@@ -935,7 +941,7 @@
+    * replacement plugin that fails to load or start, whose previous code no longer runs.
+    */
+   async reconcileProfile(requiredIds: readonly string[] = []): Promise<ProfileReconciliation> {
+-    if (this.executing.getStore() !== true) throw new Error('HMR profile reconciliation must run inside runExclusive')
++    if (!this.executing.getStore()?.active) throw new Error('HMR profile reconciliation must run inside runExclusive')
+     const profile = this.ownerContext.get('profileContext')
+     if (profile === undefined) throw new Error('HMR profile reconciliation requires profileContext')
+     // Entries this recomposition stops start again, and fail it when they cannot.
+--- a/packages/boot/hmr/tests/coordination.spec.ts
++++ b/packages/boot/hmr/tests/coordination.spec.ts
+@@ -1,4 +1,5 @@
+ /** Shared scheduling of caller mutations, exact-file handlers and Include refreshes. */
++import { AsyncResource } from 'node:async_hooks'
+ import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+ import { tmpdir } from 'node:os'
+ import { join } from 'node:path'
+@@ -57,6 +58,21 @@
+   await rejection
+   await second
+   expect(order).toEqual([1, 2])
++})
++
++it.each([false, true])('accepts a bound callback after its transaction settles (failure: %s)', async (fails) => {
++  const { hmr } = await fixture()
++  const callback = Promise.withResolvers<() => Promise<string>>()
++  const transaction = hmr.runExclusive(async () => {
++    const request = AsyncResource.bind(() => hmr.runExclusive(async () => 'handled'))
++    callback.resolve(request)
++    await expect(request()).rejects.toThrow('cannot be nested')
++    if (fails) throw new Error('activation failed')
++  })
++  if (fails) await expect(transaction).rejects.toThrow('activation failed')
++  else await transaction
++  const request = await callback.promise
++  await expect(request()).resolves.toBe('handled')
+ })
+
+ it('holds configuration handlers behind configuration mutations', async () => {

@@ -49,7 +49,11 @@ stdenv.mkDerivation (
 
     # Keep the pinned Node and upstream loader checks; avoid unsupported native
     # accessor probing for internals already exposed by the runtime wrapper.
-    patches = [ ./exposed-internals.patch ];
+    patches = [
+      ./exposed-internals.patch
+      # Async resources created during activation can outlive their HMR transaction.
+      ./hmr-transaction-lifetime.patch
+    ];
 
     nativeBuildInputs = [
       nodejs
@@ -94,6 +98,19 @@ stdenv.mkDerivation (
       # The aggregate build only builds the host flock addon, not the launcher.
       pnpm --dir native/system run build:native
       runHook postBuild
+    '';
+
+    doCheck = true;
+    # VERIFY: Finish the x86_64-linux package build once the build filesystem has space.
+    # VERIFY: Run the full HMR suite with a Node build supported by the native
+    # addon. package-manifest.spec.ts calls the addon directly on this version.
+    checkPhase = ''
+      runHook preCheck
+      # Vitest's project config controls the fork flags. Match the CLI wrapper.
+      substituteInPlace vitest.config.ts \
+        --replace-fail 'execArgv: vitestExecArgv,' "execArgv: [...vitestExecArgv, '--expose-internals'],"
+      node node_modules/vitest/vitest.mjs run packages/boot/hmr/tests/coordination.spec.ts
+      runHook postCheck
     '';
 
     installPhase = ''
