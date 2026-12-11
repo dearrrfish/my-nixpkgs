@@ -47,6 +47,10 @@ instance, run `AskHuman daemon stop` before removing the package.
 Linux Home Manager configurations use the upstream AskHuman module, which
 manages the service through `systemd.user`.
 
-The Codex hook has not been verified on Darwin. `AskHuman doctor --json` on
-macOS finds the Codex binary and reports the AskHuman integration as disabled,
-so a consumer should validate the hook before enabling it.
+The `v0.20.1` SessionStart hook was verified with Codex CLI `0.174.0` on Apple
+Silicon. For an isolated test, set `HOME` and `ASKHUMAN_HOME` to disposable
+directories and set `CODEX_HOME` to `$HOME/.codex` before configuring the CLI
+integration. Use physical paths from `pwd -P`. With `/tmp` on macOS, AskHuman
+can write a trust entry under `/tmp` while Codex looks it up under
+`/private/tmp`, leaving the hook untrusted. To exercise `codex exec` in the
+fixture, enable delegated runs there with `AskHuman agents delegated codex on`.
