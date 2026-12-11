@@ -10,9 +10,9 @@ nix build .#de/deepseek-harness
 nix run .#de/deepseek-harness -- --version
 ```
 
-**x86_64-linux** and **aarch64-darwin** are packaged, and the full check phase
-runs on both. CI builds the package on `x86_64-linux`; Darwin builds are local
-native evidence (`aarch64-darwin` is evaluated in CI through `module-eval`).
+The package supports **x86_64-linux** and **aarch64-darwin**. CI builds it
+with the package check phase on both systems. The Apple Silicon job also runs
+`dsh --version`.
 
 ## Source tracking
 
