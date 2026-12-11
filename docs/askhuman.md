@@ -29,14 +29,23 @@ packaging exists only on the current upstream `main`, and that flake declares
 
 ## Home Manager and lifecycle
 
-The upstream Home Manager module is not reusable on Darwin: it declares
-`systemd.user` services, its package metadata is Linux-only, and Dotnix's
-AskHuman feature also sets Linux WebKit and Hyprland compatibility values.
+Import the Apple Silicon module in the user's Home Manager configuration.
 
-The binary manages its own per-user lifecycle instead: `AskHuman daemon start`, `status`, `stop` and `restart` control the background daemon, and the
-daemon writes `~/.askhuman/daemon-launchd.plist` for launchd-based start-up. A
-Darwin consumer module should drive those commands (or its own LaunchAgent)
-rather than reuse the systemd unit definitions.
+```nix
+{
+  imports = [ inputs.my-nixpkgs.homeManagerModules.askhumanDarwin ];
+  programs.askhumanDarwin.enable = true;
+}
+```
+
+The module installs AskHuman. The first request starts its per-user daemon on
+demand in the GUI launchd domain. `AskHuman daemon start`, `status`, `stop` and
+`restart` control the daemon. AskHuman owns its generated
+`~/.askhuman/daemon-launchd.plist` and its popup host. To retire an active
+instance, run `AskHuman daemon stop` before removing the package.
+
+Linux Home Manager configurations use the upstream AskHuman module, which
+manages the service through `systemd.user`.
 
 The Codex hook has not been verified on Darwin. `AskHuman doctor --json` on
 macOS finds the Codex binary and reports the AskHuman integration as disabled,

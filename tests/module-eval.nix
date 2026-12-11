@@ -6,17 +6,26 @@
 let
   inherit (pkgs) lib;
   standalonePkgs = import inputs.nixpkgs { inherit system; };
-  home = inputs.home-manager.lib.homeManagerConfiguration {
-    pkgs = standalonePkgs;
-    modules = [
-      inputs.self.homeManagerModules.default
-      {
-        home.username = "module-test";
-        home.homeDirectory = "/home/module-test";
-        home.stateVersion = "26.05";
-      }
-    ];
-  };
+  mkHome =
+    extraModules:
+    inputs.home-manager.lib.homeManagerConfiguration {
+      pkgs = standalonePkgs;
+      modules = [
+        inputs.self.homeManagerModules.default
+        {
+          home.username = "module-test";
+          home.homeDirectory =
+            if system == "aarch64-darwin" then "/Users/module-test" else "/home/module-test";
+          home.stateVersion = "26.05";
+        }
+      ]
+      ++ extraModules;
+    };
+  home = mkHome [ ];
+  askhumanHome = mkHome [
+    inputs.self.homeManagerModules.askhumanDarwin
+    { programs.askhumanDarwin.enable = true; }
+  ];
   evaluates = configuration: (builtins.tryEval configuration.activationPackage.drvPath).success;
   nixos = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
@@ -55,6 +64,12 @@ let
   };
   results = {
     homeManagerAggregation = evaluates home;
+    askhumanHomeManager =
+      if system == "aarch64-darwin" then
+        evaluates askhumanHome
+        && builtins.elem inputs.self.packages.${system}."as/askhuman" askhumanHome.config.home.packages
+      else
+        !evaluates askhumanHome;
     retiredPackageAbsent =
       !(inputs.self.packages.${system} ? "as/askhuman-my")
       && !(inputs.self.packages.${system} ? "ma/magpie")

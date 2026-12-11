@@ -21,10 +21,9 @@ moved to the upstream `AskHuman` repository flake:
   `inputs.askhuman.packages.${pkgs.stdenv.hostPlatform.system}.default` (or omit
   `programs.askhuman.package` to use the module's default package).
 
-On `aarch64-darwin` this flake still exposes `as/askhuman` as the pinned
-upstream release binary, because the upstream flake and its Home Manager module
-are Linux-only; see [AskHuman](askhuman.md). That package has no Home Manager
-module here, and the Linux output remains absent.
+On `aarch64-darwin`, this flake provides the release binary through
+`as/askhuman` and an opt-in Home Manager module through
+`homeManagerModules.askhumanDarwin`. See [AskHuman](askhuman.md).
 
 During activation, the upstream AskHuman Home Manager module automatically
 migrates existing settings ledgers from
