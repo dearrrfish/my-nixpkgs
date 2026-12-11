@@ -58,3 +58,22 @@ jobs:
                 echo "=== Building $pkg ==="
                 nix build ".#packages.x86_64-linux.\"$pkg\"" --no-link --print-build-logs
               done
+  build-darwin:
+    name: Agent tools (aarch64-darwin)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v32.1.0
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and smoke-test Darwin agent tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          nix build '.#checks.aarch64-darwin.module-eval' --no-link --print-build-logs
+          for pkg in as/askhuman de/deepseek-harness ds/dsh-tui; do
+            attr=".#packages.aarch64-darwin.\"$pkg\""
+            nix build "$attr" --no-link --print-build-logs
+            nix run "$attr" -- --version
+          done

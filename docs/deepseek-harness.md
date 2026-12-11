@@ -10,7 +10,9 @@ nix build .#de/deepseek-harness
 nix run .#de/deepseek-harness -- --version
 ```
 
-Only **x86_64-linux** is packaged and tested.
+The package supports **x86_64-linux** and **aarch64-darwin**. CI builds it
+with the package check phase on both systems. The Apple Silicon job also runs
+`dsh --version`.
 
 ## Source tracking
 
@@ -29,9 +31,11 @@ upstream's built-in profile resolution through `apps/cli`. It is approximately
   from this flake's `nixpkgs` input. `pnpm_config_pm_on_fail=ignore` keeps
   pnpm from downloading upstream's `packageManager` version during the build;
   it is not exported at runtime.
-- `node-pty` is rebuilt with `node-gyp` against Nix's Node headers; the native
-  launcher is built with the musl toolchain (`pkgsMusl.stdenv.cc`) in place of
-  `musl-gcc`.
+- `node-pty` is rebuilt with `node-gyp` against Nix's Node headers. On Linux the
+  native launcher uses the musl toolchain (`pkgsMusl.stdenv.cc`) in place of
+  `musl-gcc`; on Darwin the upstream build script selects `cc` and the Mach-O
+  bundle flags, so that substitution is skipped (`pkgsMusl` does not exist
+  there).
 - The default Bash shell is replaced with Nix's Bash. Node, pnpm, Bash and Git
   are on the wrapper's runtime `PATH`, and `dsh` runs with
   `--expose-internals`.

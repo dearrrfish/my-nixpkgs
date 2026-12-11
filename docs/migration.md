@@ -11,8 +11,8 @@ paths.
 
 ## AskHuman moved to the upstream AskHuman flake
 
-The `as/askhuman` package and `homeManagerModules.askhuman` module have moved to
-the upstream `AskHuman` repository flake:
+The Linux `as/askhuman` package and `homeManagerModules.askhuman` module have
+moved to the upstream `AskHuman` repository flake:
 
 - Replace `inputs.my-nixpkgs.homeManagerModules.askhuman` with
   `inputs.askhuman.homeManagerModules.askhuman` (or
@@ -20,6 +20,10 @@ the upstream `AskHuman` repository flake:
 - Replace `pkgs.local."as/askhuman"` / `pkgs.inputs.my-nixpkgs.as.askhuman` with
   `inputs.askhuman.packages.${pkgs.stdenv.hostPlatform.system}.default` (or omit
   `programs.askhuman.package` to use the module's default package).
+
+On `aarch64-darwin`, this flake provides the release binary through
+`as/askhuman` and an opt-in Home Manager module through
+`homeManagerModules.askhumanDarwin`. See [AskHuman](askhuman.md).
 
 During activation, the upstream AskHuman Home Manager module automatically
 migrates existing settings ledgers from

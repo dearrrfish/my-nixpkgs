@@ -52,6 +52,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     homepage = "https://github.com/ccch1mneyyy/dsh-TUI";
     license = lib.licenses.mit;
     mainProgram = "dsh-tui";
-    platforms = [ "x86_64-linux" ];
+    platforms = [
+      "aarch64-darwin"
+      "x86_64-linux"
+    ];
   };
 })
