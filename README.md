@@ -44,13 +44,16 @@ the same data directory share sessions, accounts, and credentials. Back up
 `homeManagerModules.default` and `nixosModules.default` are the explicit
 aggregation entry points for reusable Home Manager and NixOS modules.
 
-`programs.askhuman` and the AskHuman package have moved to the upstream
-`AskHuman` flake (`homeManagerModules.askhuman` and `packages.<system>.default`);
-see [Migration and rollback](docs/migration.md).
+`programs.askhuman` and the Linux AskHuman package have moved to the upstream
+`AskHuman` flake (`homeManagerModules.askhuman` and `packages.<system>.default`).
+This flake still exposes `as/askhuman` on `aarch64-darwin` as the pinned release
+binary; see [AskHuman](docs/askhuman.md) and
+[Migration and rollback](docs/migration.md).
 
 ## Development
 
 - [Architecture and adding modules](docs/architecture.md)
+- [AskHuman](docs/askhuman.md)
 - [Migration and rollback](docs/migration.md)
 
 Packages live in `pkgs/by-name/<shard>/<name>/package.nix`, using explicit

@@ -76,6 +76,10 @@ stdenv.mkDerivation (
     postPatch = ''
       substituteInPlace packages/terminal/terminal-bash/src/config.ts \
         --replace-fail "DEFAULT_BASH_SHELL = '/bin/bash'" "DEFAULT_BASH_SHELL = '${bash}/bin/bash'"
+    ''
+    # The static fallback compiler only exists for Linux; Darwin builds the flock
+    # addon with the stdenv clang and Mach-O flags the upstream script selects.
+    + lib.optionalString stdenv.hostPlatform.isLinux ''
       substituteInPlace native/system/scripts/build.ts \
         --replace-fail "'musl-gcc'" "'${pkgsMusl.stdenv.cc}/bin/cc'"
     '';
@@ -155,7 +159,10 @@ stdenv.mkDerivation (
       license = lib.licenses.mit;
       maintainers = [ ];
       mainProgram = "dsh";
-      platforms = [ "x86_64-linux" ];
+      platforms = [
+        "aarch64-darwin"
+        "x86_64-linux"
+      ];
     };
   }
 )

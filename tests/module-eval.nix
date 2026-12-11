@@ -33,18 +33,22 @@ let
       }
     ];
   };
-  expectedPackages = [
-    "cl/cli-proxy-api"
-    "de/deepseek-harness"
-    "do/doubao-murmur"
-    "ds/dsh-desktop"
-    "ds/dsh-desktop-beta"
-    "ds/dsh-desktop-next"
-    "ds/dsh-tui"
-    "es/escrcpy"
-    "fc/fcitx5-vocotype"
-    "fr/freecontrol2"
-  ];
+  expectedPackages = lib.sort (a: b: a < b) (
+    [
+      "cl/cli-proxy-api"
+      "de/deepseek-harness"
+      "do/doubao-murmur"
+      "ds/dsh-desktop"
+      "ds/dsh-desktop-beta"
+      "ds/dsh-desktop-next"
+      "ds/dsh-tui"
+      "es/escrcpy"
+      "fc/fcitx5-vocotype"
+      "fr/freecontrol2"
+    ]
+    # The Darwin-only release binary; Linux keeps using the upstream flake.
+    ++ lib.optional (system == "aarch64-darwin") "as/askhuman"
+  );
   overlayPkgs = import inputs.nixpkgs {
     inherit system;
     overlays = [ inputs.self.overlays.default ];
@@ -52,9 +56,9 @@ let
   results = {
     homeManagerAggregation = evaluates home;
     retiredPackageAbsent =
-      !(inputs.self.packages.${system} ? "as/askhuman")
-      && !(inputs.self.packages.${system} ? "as/askhuman-my")
-      && !(inputs.self.packages.${system} ? "ma/magpie");
+      !(inputs.self.packages.${system} ? "as/askhuman-my")
+      && !(inputs.self.packages.${system} ? "ma/magpie")
+      && (system == "aarch64-darwin" || !(inputs.self.packages.${system} ? "as/askhuman"));
     standalonePkgsHasNoConsumerOverlay = !(standalonePkgs ? local);
     nixosAggregation =
       nixos.config.networking.hostName == "module-test"
