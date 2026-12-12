@@ -47,6 +47,7 @@ let
       "cl/cli-proxy-api"
       "de/deepseek-harness"
       "do/doubao-murmur"
+      "ds/dsh-TUI-git"
       "ds/dsh-desktop"
       "ds/dsh-desktop-beta"
       "ds/dsh-desktop-next"
