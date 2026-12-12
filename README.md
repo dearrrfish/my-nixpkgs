@@ -54,6 +54,7 @@ binary; see [AskHuman](docs/askhuman.md) and
 
 - [Architecture and adding modules](docs/architecture.md)
 - [AskHuman](docs/askhuman.md)
+- [dsh-tui packaging and profile integration](docs/dsh-tui.md)
 - [Migration and rollback](docs/migration.md)
 
 Packages live in `pkgs/by-name/<shard>/<name>/package.nix`, using explicit
