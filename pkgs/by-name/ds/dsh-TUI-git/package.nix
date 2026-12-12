@@ -15,21 +15,21 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "dsh-TUI-git";
-  version = "0.20.2-unstable-2026-12-12";
+  version = "0.21.1-unstable-2026-12-12";
 
   src = fetchFromGitHub {
     owner = "ccch1mneyyy";
     repo = "dsh-TUI";
-    rev = "6193ebef0ed687540f2b5f42281e2dd48573a08a";
+    rev = "b978f8ba76a21766f8c32f35beee43bcbbe88e5b";
     fetchSubmodules = true;
-    hash = "sha256-6Xs50/s0xZSoP6kCe9eVkByJkSJRWYcZkU0QtGANK5A=";
+    hash = "sha256-7Fls7S3jOGNjM4xZ0dcXeF2aPLmCak+43OarMA/TLvI=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname src;
     pnpm = pnpm_11;
     fetcherVersion = 4;
-    hash = "sha256-UL+hMGZcQIcSQ3BRakwGxSPo962giEXfqBJPC1LozbU=";
+    hash = "sha256-z3XSCLG9lh49FDUQAw1SLQD1Vrk8D6htKdTmle8MrVk=";
   };
 
   pnpmDshStdDeps = fetchPnpmDeps {
