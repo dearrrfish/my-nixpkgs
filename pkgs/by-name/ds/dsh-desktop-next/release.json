@@ -1,7 +1,7 @@
 {
-  "version": "2.0.25-next",
+  "version": "2.0.27-next",
   "hashes": {
-    "amd64": "sha256-cx64dJjc6VB0s7udGsihhmD58YSuc5DxiFmJW/ZhDZY=",
-    "arm64": "sha256-vcUZ6Rl1cpuum+FOPl+tebcNAU+nCjtuHTSSGPrYgzY="
+    "amd64": "sha256-jFRkl4HpObvEcLq0907lZZ6kk5Hxctwn3Ag2v1f7uyg=",
+    "arm64": "sha256-OlkL7+3cMXDhfnaCTCppt11lSSY8TaQaTkUvUFFvC4s="
   }
 }
