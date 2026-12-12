@@ -21,21 +21,21 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "freecontrol2";
-  version = "2.8.0";
+  version = "2.9.0";
 
   src = fetchFromGitHub {
     owner = "pdone";
     repo = "FreeControl2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NrPeVWIxUH7eYkE0USJeYVv5/7rvw16XPHDl28YY7BY=";
+    hash = "sha256-kZjH4VG4SSuo1UpMBAeoN3eQ/epGmHl/IsXAZfv7Yxw=";
   };
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
-    hash = "sha256-2c5vOOhWYBtqz9l3K19bH7bVY12pWWxT/KRApXd2VH0=";
+    hash = "sha256-rIc8Ainyo+qaemG1nijwr+jW25+pyVcdDRyi6AfguF8=";
   };
 
-  cargoHash = "sha256-zQVR6jV7B13Mmx5GRFzr3TMW0ZTM/HeHE6pc0a7iQYs=";
+  cargoHash = "sha256-vLNvAbwZWzGvBLxHlikoqkTTs+vZGxOH5+QBSxEOMT4=";
 
   cargoRoot = "src-tauri";
   buildAndTestSubdir = "src-tauri";
