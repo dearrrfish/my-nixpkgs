@@ -51,6 +51,8 @@ stdenv.mkDerivation (
     # accessor probing for internals already exposed by the runtime wrapper.
     patches = [
       ./exposed-internals.patch
+      # Web resolves plugin-registered copy for custom Agent preset names.
+      ./localize-preset-display.patch
       # Async resources created during activation can outlive their HMR transaction.
       ./hmr-transaction-lifetime.patch
     ];
