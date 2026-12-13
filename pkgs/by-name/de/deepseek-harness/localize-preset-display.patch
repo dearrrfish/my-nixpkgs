@@ -1,0 +1,399 @@
+diff --git a/packages/client/ui-agent-preset/README.md b/packages/client/ui-agent-preset/README.md
+index 18d81bf1..a1c3f8b1 100644
+--- a/packages/client/ui-agent-preset/README.md
++++ b/packages/client/ui-agent-preset/README.md
+@@ -50,6 +50,8 @@ Parallel preset descriptions start at the same distance below their headings. Sh
+ <a id="understand-the-implementation"></a>
+ ## Understand the implementation
+ 
++A browser plugin can register a dictionary under `agentPreset.display.<preset-id>`, with `presetDisplay.name` and `presetDisplay.description` entries for each supplied language. The Web preset menus, settings cards, and session labels resolve this copy through the active client locale. A missing entry uses the declaration’s name or description, and shipped presets use their built-in dictionaries.
++
+ <details>
+ <summary>Implementation internals — click to expand</summary>
+ 
+diff --git a/packages/client/ui-agent-preset/README.zh.md b/packages/client/ui-agent-preset/README.zh.md
+index 214f144b..e58daca3 100644
+--- a/packages/client/ui-agent-preset/README.zh.md
++++ b/packages/client/ui-agent-preset/README.zh.md
+@@ -50,6 +50,8 @@ kind: "package-reference"
+ <a id="understand-the-implementation"></a>
+ ## 理解实现
+ 
++浏览器插件可在 `agentPreset.display.<preset-id>` 命名空间为各语言注册 `presetDisplay.name` 和 `presetDisplay.description`。Web 预设选择菜单、设置卡片和会话标签按当前客户端语言显示对应文案。缺少的字段使用声明中的名称或简介，随 DSH 提供的预设使用内置字典。
++
+ <details>
+ <summary>实现细节 — 点击展开</summary>
+ 
+diff --git a/packages/client/ui-agent-preset/src/client/AgentPresetComposerSeat.tsx b/packages/client/ui-agent-preset/src/client/AgentPresetComposerSeat.tsx
+index 9bc10b3a..5e721558 100644
+--- a/packages/client/ui-agent-preset/src/client/AgentPresetComposerSeat.tsx
++++ b/packages/client/ui-agent-preset/src/client/AgentPresetComposerSeat.tsx
+@@ -56,7 +56,7 @@ export type AgentPresetComposerSeatProps =
+  */
+ export function AgentPresetComposerSeat({
+   sessionId, useSessions, useSessionRetainInfo, load, select, dismissRefusal, dismissComposerNotice, yieldComposerNotice,
+-  useAgentPresetSeat, useDeveloperTools, useComposerNoticeDismissed, useComposerNoticeYielded, t,
++  useAgentPresetSeat, useDeveloperTools, useComposerNoticeDismissed, useComposerNoticeYielded, t, presetCopy,
+ }: AgentPresetComposerSeatProps) {
+   const developerTools = useDeveloperTools(value => value)
+   const noticeDismissed = useComposerNoticeDismissed(value => value)
+@@ -85,7 +85,7 @@ export function AgentPresetComposerSeat({
+   if (!offered) return null
+ 
+   const chosen = state.options.find(option => option.id === state.current)
+-  const name = chosen === undefined ? state.current : presetDisplayText(chosen, t).name
++  const name = chosen === undefined ? state.current : presetDisplayText(chosen, t, presetCopy).name
+   // The notice names Standard mode and Chat mode, so it shows only where the menu offers both.
+   const namesOfferedPresets = state.options.some(option => option.id === 'standard')
+     && state.options.some(option => option.id === 'chat')
+@@ -110,6 +110,7 @@ export function AgentPresetComposerSeat({
+           onYield: yieldComposerNotice,
+         }}
+       t={t}
++      {...presetCopy === undefined ? {} : { presetCopy }}
+     />
+   )
+ }
+diff --git a/packages/client/ui-agent-preset/src/client/AgentPresetLabel.tsx b/packages/client/ui-agent-preset/src/client/AgentPresetLabel.tsx
+index a2dd0bc4..92e637fc 100644
+--- a/packages/client/ui-agent-preset/src/client/AgentPresetLabel.tsx
++++ b/packages/client/ui-agent-preset/src/client/AgentPresetLabel.tsx
+@@ -19,11 +19,13 @@ import { IconAgentPresetOutlineRegular } from '@deepseek-ai/dsh-client-ui-primit
+ import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
+ import type {} from '@deepseek-ai/dsh-agent-preset-registry/types'
+ import type { AgentPresetSettingsState } from './settings-store.ts'
+-import { presetDisplayText } from './locales.ts'
++import { presetDisplayText, type PresetCopyLookup } from './locales.ts'
+ import css from './AgentPresetLabel.module.css'
+ 
+ /** Registration-side business face for the header label. */
+ export interface AgentPresetLabelInjected {
++  /** Locale catalog lookup for registered custom preset copy. */
++  presetCopy?: PresetCopyLookup
+   hooks: {
+     /** Roster snapshot bound by the renderer as useAgentPresets. */
+     agentPresets: SnapshotStore<AgentPresetSettingsState>
+@@ -44,7 +46,7 @@ export type AgentPresetLabelProps =
+  * @returns the label, or null when the session records no preset or its composer still offers the choice.
+  */
+ export function AgentPresetLabel({
+-  sessionId, useSessions, useAgentPresets, load, t,
++  sessionId, useSessions, useAgentPresets, load, t, presetCopy,
+ }: AgentPresetLabelProps) {
+   const preset = useSessions((state) => {
+     const values = state.byId[sessionId]?.projectionValues
+@@ -63,7 +65,7 @@ export function AgentPresetLabel({
+   if (preset === undefined) return null
+ 
+   const option = options.find(entry => entry.id === preset)
+-  const text = option === undefined ? undefined : presetDisplayText(option, t)
++  const text = option === undefined ? undefined : presetDisplayText(option, t, presetCopy)
+   return (
+     <span className={css.label} title={text?.description ?? t('headerHint')}>
+       <IconAgentPresetOutlineRegular size={14} className={css.icon} />
+diff --git a/packages/client/ui-agent-preset/src/client/AgentPresetSeat.tsx b/packages/client/ui-agent-preset/src/client/AgentPresetSeat.tsx
+index 5ec44b8b..5f788e60 100644
+--- a/packages/client/ui-agent-preset/src/client/AgentPresetSeat.tsx
++++ b/packages/client/ui-agent-preset/src/client/AgentPresetSeat.tsx
+@@ -20,12 +20,14 @@ import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
+ // Type-only: the `useMediaQuery` standard prop merge.
+ import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
+ import type { AgentPresetSeatState } from './seat-store.ts'
+-import { presetDisplayText } from './locales.ts'
++import { presetDisplayText, type PresetCopyLookup } from './locales.ts'
+ import { PresetPicker } from './PresetPicker.tsx'
+ import css from './AgentPresetSeat.module.css'
+ 
+ /** Registration-side business face for the hero chip and the composer chip. */
+ export interface AgentPresetSeatInjected {
++  /** Locale catalog lookup for registered custom preset copy. */
++  presetCopy?: PresetCopyLookup
+   hooks: {
+     /** Shared Developer tools preference; off hides the PTC and Minimal menu choices. */
+     developerTools: ObservableSnapshot<boolean>
+@@ -75,7 +77,7 @@ export type AgentPresetSeatProps =
+  * @returns The chip and any pending selection refusal, or null outside the main view.
+  */
+ export function AgentPresetSeat({
+-  sessionId, useSessionRetainInfo, load, select, dismissRefusal, introduced, useAgentPresetSeat, useDeveloperTools, useMediaQuery, t,
++  sessionId, useSessionRetainInfo, load, select, dismissRefusal, introduced, useAgentPresetSeat, useDeveloperTools, useMediaQuery, t, presetCopy,
+ }: AgentPresetSeatProps) {
+   const developerTools = useDeveloperTools(value => value)
+   const state = useAgentPresetSeat(snapshot => snapshot)
+@@ -88,7 +90,7 @@ export function AgentPresetSeat({
+   }, [load])
+ 
+   const chosen = state.options.find(option => option.id === state.current)
+-  const chosenText = chosen === undefined ? undefined : presetDisplayText(chosen, t)
++  const chosenText = chosen === undefined ? undefined : presetDisplayText(chosen, t, presetCopy)
+   const label = chosenText?.name ?? state.current
+   const ready = state.options.length > 0 && state.current !== ''
+ 
+@@ -151,6 +153,7 @@ export function AgentPresetSeat({
+       }}
+       label={shownLabel}
+       t={t}
++      {...presetCopy === undefined ? {} : { presetCopy }}
+     />
+   )
+ }
+diff --git a/packages/client/ui-agent-preset/src/client/AgentPresetSection.tsx b/packages/client/ui-agent-preset/src/client/AgentPresetSection.tsx
+index 593dd37d..ef84194e 100644
+--- a/packages/client/ui-agent-preset/src/client/AgentPresetSection.tsx
++++ b/packages/client/ui-agent-preset/src/client/AgentPresetSection.tsx
+@@ -7,13 +7,15 @@ import {
+ import type { ObservableSnapshot, SnapshotStore } from '@deepseek-ai/dsh-client-store'
+ import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+ import type { AgentPresetSectionState } from './section-store.ts'
+-import { isBuiltInPreset, presetDisplayText } from './locales.ts'
++import { isBuiltInPreset, presetDisplayText, type PresetCopyLookup } from './locales.ts'
+ import { requiresCodingTools } from './settings-store.ts'
+ import { PresetGuideDialog, presetGuide, trapPresetReaderTab, type PresetGuidePage } from './PresetGuideDialog.tsx'
+ import css from './AgentPresetSection.module.css'
+ 
+ /** Settings actions and their shared controller state. */
+ export interface AgentPresetSectionInjected {
++  /** Locale catalog lookup for registered custom preset copy. */
++  presetCopy?: PresetCopyLookup
+   hooks: {
+     agentPresetSection: SnapshotStore<AgentPresetSectionState>
+     /** Shared Coding Tools preference; off hides the built-in PTC and Minimal cards. */
+@@ -82,7 +84,7 @@ function PresetHelpButtons({ help, name, t, showGuide }: {
+  */
+ export function AgentPresetSection({
+   useAgentPresetSection, load, view, closeView, makeDefault, startCreatorDraft,
+-  close: closeSettings, useDeveloperTools, t,
++  close: closeSettings, useDeveloperTools, t, presetCopy,
+ }: AgentPresetSectionProps) {
+   const state = useAgentPresetSection(value => value)
+   const developerTools = useDeveloperTools(enabled => enabled)
+@@ -109,7 +111,7 @@ export function AgentPresetSection({
+   }, [closeViewer])
+   const viewed = state.view
+   const viewedRow = viewed === null ? undefined : state.rows.find(row => row.id === viewed.id)
+-  const viewedTitle = viewed === null ? '' : viewedRow === undefined ? viewed.title : presetDisplayText(viewedRow, t).name
++  const viewedTitle = viewed === null ? '' : viewedRow === undefined ? viewed.title : presetDisplayText(viewedRow, t, presetCopy).name
+   // Creator mode authors presets in conversation; it needs the flow to land a
+   // session in and the self-referential preset on the roster.
+   const creator = startCreatorDraft !== undefined && state.rows.some(row => row.id === 'cordis') ? startCreatorDraft : undefined
+@@ -143,7 +145,7 @@ export function AgentPresetSection({
+         <h3 className={css.groupHead}>{t(builtIn ? 'builtInGroup' : 'customGroup')}</h3>
+         {rows.length === 0 ? null : <ul className={css.cards}>
+           {rows.map((row) => {
+-            const display = presetDisplayText(row, t)
++            const display = presetDisplayText(row, t, presetCopy)
+             const help = presetGuide(row.id, builtIn ? 'system' : 'user')
+             const selectionAction = row.broken !== undefined ? t('brokenBadge')
+               : t(row.isDefault ? 'inUse' : 'setDefault')
+diff --git a/packages/client/ui-agent-preset/src/client/PresetPicker.tsx b/packages/client/ui-agent-preset/src/client/PresetPicker.tsx
+index e7dbb549..1cf5cd98 100644
+--- a/packages/client/ui-agent-preset/src/client/PresetPicker.tsx
++++ b/packages/client/ui-agent-preset/src/client/PresetPicker.tsx
+@@ -12,7 +12,7 @@ import {
+ } from '@deepseek-ai/dsh-client-ui-primitives/client'
+ import { ComposerPresetNotice, type ComposerPresetNoticeProps } from './ComposerPresetNotice.tsx'
+ import type { AgentPresetSeatState } from './seat-store.ts'
+-import { presetDisplayText } from './locales.ts'
++import { presetDisplayText, type PresetCopyLookup } from './locales.ts'
+ import { requiresCodingTools } from './settings-store.ts'
+ import css from './PresetPicker.module.css'
+ 
+@@ -35,6 +35,8 @@ export interface PresetPickerClasses {
+ 
+ /** Props of one preset chip. */
+ export interface PresetPickerProps extends PropsLocale<'settings.agentPreset'> {
++  /** Locale catalog lookup for registered custom preset copy. */
++  readonly presetCopy?: PresetCopyLookup
+   /** Chip snapshot: options, the shown preset, pending work, and the last refusal. */
+   readonly state: AgentPresetSeatState
+   /** Shared Developer tools preference; off hides the PTC and Minimal menu choices. */
+@@ -66,7 +68,7 @@ export interface PresetPickerProps extends PropsLocale<'settings.agentPreset'> {
+  * @returns the trigger with its menu once the roster and the shown preset are known, and any pending refusal Toast.
+  */
+ export function PresetPicker({
+-  state, developerTools, select, dismissRefusal, hint, triggerLabel, side, classes, label, notice, t,
++  state, developerTools, select, dismissRefusal, hint, triggerLabel, side, classes, label, notice, t, presetCopy,
+ }: PresetPickerProps) {
+   const [open, setOpen] = useState(false)
+   // The seq keys the banner, so picking the same broken preset twice replays
+@@ -105,7 +107,7 @@ export function PresetPicker({
+         open={menuOpen}
+         onClose={closeMenu}
+         items={options.map((option) => {
+-          const text = presetDisplayText(option, t)
++          const text = presetDisplayText(option, t, presetCopy)
+           return {
+             id: option.id,
+             // Name and description together: the id alone never says what a
+@@ -145,22 +147,24 @@ export function PresetPicker({
+         )}
+       />}
+       {toast !== null && (
+-        <RefusalToast key={toast.seq} error={toast.error} t={t} dismiss={dismissRefusal} />
++        <RefusalToast key={toast.seq} error={toast.error} t={t} dismiss={dismissRefusal}
++          name={presetDisplayText(toast.error.preset, t, presetCopy).name} />
+       )}
+     </>
+   )
+ }
+ 
+ /** The toast of one refused selection, acknowledging it once it has been shown. */
+-function RefusalToast({ error, t, dismiss }: {
++function RefusalToast({ error, name, t, dismiss }: {
+   readonly error: Exclude<AgentPresetSeatState['error'], string | null>
++  readonly name: string
+   readonly t: PresetPickerProps['t']
+   readonly dismiss: (error: AgentPresetSeatState['error']) => void
+ }) {
+   const done = useCallback((): void => { dismiss(error) }, [dismiss, error])
+   return (
+     <Toast
+-      text={t('switchRefused', { name: presetDisplayText(error.preset, t).name, reason: error.reason })}
++      text={t('switchRefused', { name, reason: error.reason })}
+       icon={<IconWarningOutlineRegular />}
+       holdMs={REFUSAL_HOLD_MS}
+       // The composer card, which is the content column both chips belong
+diff --git a/packages/client/ui-agent-preset/src/client/index.ts b/packages/client/ui-agent-preset/src/client/index.ts
+index f6ce8eea..3e9bab66 100644
+--- a/packages/client/ui-agent-preset/src/client/index.ts
++++ b/packages/client/ui-agent-preset/src/client/index.ts
+@@ -50,7 +50,7 @@ import { AgentPresetSection } from './AgentPresetSection.tsx'
+ import type { AgentPresetSectionInjected } from './AgentPresetSection.tsx'
+ import { AgentPresetSeatController, type AgentPresetStage } from './seat-store.ts'
+ import { AgentPresetSectionController } from './section-store.ts'
+-import { en, ja, es, fr, de, ru, pt, zh, type AgentPresetSettingsKey } from './locales.ts'
++import { en, ja, es, fr, de, ru, pt, zh, type AgentPresetSettingsKey, type PresetCopyLookup } from './locales.ts'
+ import { AGENT_PRESET_SETTINGS_NS, AgentPresetSettingsController } from './settings-store.ts'
+ import { analyticsMode } from './analytics.ts'
+ 
+@@ -80,6 +80,15 @@ export const inject = [
+  * @param ctx - the browser plugin context.
+  */
+ export function apply(ctx: ClientContext): void {
++  const presetCopy: PresetCopyLookup = (id) => {
++    const translate = ctx.locale.bind(`agentPreset.display.${id}`)
++    const name = translate('presetDisplay.name')
++    const description = translate('presetDisplay.description')
++    return {
++      ...name === 'presetDisplay.name' ? {} : { name },
++      ...description === 'presetDisplay.description' ? {} : { description },
++    }
++  }
+   const toolsSettings = ctx.configForms.get<{ enabled: boolean }>('ui-settings')
+   const presetSettings = ctx.configForms.get(AGENT_PRESET_SETTINGS_NS)
+   let active = true
+@@ -198,6 +207,7 @@ export function apply(ctx: ClientContext): void {
+       const seat = binding === undefined ? unboundSeat : seatFor(binding)
+       return {
+         hooks: { agentPresetSeat: seat.store, developerTools: ctx.configForms.developerTools.enabled },
++        presetCopy,
+         load: () => seat.load(),
+         select: async (id: string) => {
+           const state = seat.store.getSnapshot()
+@@ -234,6 +244,7 @@ export function apply(ctx: ClientContext): void {
+ 
+     const labelInjected = (): AgentPresetLabelInjected => ({
+       hooks: { agentPresets: controller.store },
++      presetCopy,
+       load: () => controller.load(),
+     })
+ 
+@@ -302,6 +313,7 @@ export function apply(ctx: ClientContext): void {
+ 
+   const sectionInjected = (): AgentPresetSectionInjected => ({
+     hooks: { agentPresetSection: section.store, developerTools: ctx.configForms.developerTools.enabled },
++    presetCopy,
+     load: () => section.load(),
+     view: (id: string) => section.view(id),
+     closeView: () => { section.closeView() },
+diff --git a/packages/client/ui-agent-preset/src/client/locales.ts b/packages/client/ui-agent-preset/src/client/locales.ts
+index 389edffd..82c5e095 100644
+--- a/packages/client/ui-agent-preset/src/client/locales.ts
++++ b/packages/client/ui-agent-preset/src/client/locales.ts
+@@ -1,5 +1,7 @@
+ /** Locale bundles for the agent-preset hero chip, header label, and management section. */
+ 
++import { isBuiltInPreset, presetDisplayText as defaultPresetDisplayText } from '@deepseek-ai/dsh-agent-preset-registry/display'
++import type { BuiltInPresetCopyKey, PresetDisplaySource, PresetDisplayText } from '@deepseek-ai/dsh-agent-preset-registry/types'
+ import { guideEn, guideJa, guideEs, guideFr, guideDe, guideRu, guidePt, guideZh, type PresetGuideKey } from './guide-locales.ts'
+ 
+ /** Locale keys these surfaces render. */
+@@ -141,11 +143,25 @@ export const zh: Record<AgentPresetSettingsKey, string> = {
+ 
+ }
+ 
+-// The resolution itself is the shared fold in `dsh-agent-preset-registry/display`,
+-// re-exported here so every surface in this plugin reads one path; the
+-// Settings plugin list inlines the same fold over this plugin's dictionaries.
+-export { isBuiltInPreset, presetDisplayText } from '@deepseek-ai/dsh-agent-preset-registry/display'
+-export type { PresetDisplaySource, PresetDisplayText } from '@deepseek-ai/dsh-agent-preset-registry/types'
++export { isBuiltInPreset }
++export type { PresetDisplaySource, PresetDisplayText }
++
++/** Read the optional client-locale copy contributed for a custom preset id. */
++export type PresetCopyLookup = (id: string) => Partial<PresetDisplayText> | undefined
++
++/** Resolve a preset's name and description from the client catalog and roster.
++ * @param preset - roster entry with its declaration's display copy.
++ * @param t - translation lookup for shipped preset ids.
++ * @param lookup - optional catalog lookup for custom ids.
++ * @returns Copy for the active locale, with each missing field taken from the roster.
++ */
++export function presetDisplayText(
++  preset: PresetDisplaySource, t: (key: BuiltInPresetCopyKey) => string, lookup?: PresetCopyLookup,
++): PresetDisplayText {
++  const fallback = defaultPresetDisplayText(preset, t)
++  if (lookup === undefined || isBuiltInPreset(preset)) return fallback
++  return { ...fallback, ...lookup(preset.id) }
++}
+ 
+ /** Japanese copy, checked against the English keys. */
+ export const ja = {
+diff --git a/packages/client/ui-agent-preset/tests/apply.client.spec.ts b/packages/client/ui-agent-preset/tests/apply.client.spec.ts
+index 00522f15..e37c6837 100644
+--- a/packages/client/ui-agent-preset/tests/apply.client.spec.ts
++++ b/packages/client/ui-agent-preset/tests/apply.client.spec.ts
+@@ -26,6 +26,7 @@ import type { AgentPresetSeatInjected } from '../src/client/AgentPresetSeat.tsx'
+ import { AgentPresetSeatController } from '../src/client/seat-store.ts'
+ import { CreatePluginMenuItem, type CreatePluginMenuItemInjected } from '../src/client/CreatePluginMenuItem.tsx'
+ import { AgentPresetSectionController } from '../src/client/section-store.ts'
++import { presetDisplayText } from '../src/client/locales.ts'
+ import { apply as hostApply } from '../src/index.ts'
+ import type { AgentPresetRow } from '@deepseek-ai/dsh-agent-preset-registry/types'
+ import { brandString } from '@deepseek-ai/dsh-brand'
+@@ -394,6 +395,35 @@ describe('ui-agent-preset apply', () => {
+     expect(resolveSlotLabel(section.options.label)).toBe('Agent 预设')
+   })
+ 
++  it('updates a custom preset’s display when the client changes language', async () => {
++    const { ctx, slots } = await bench()
++    try {
++      ctx.provide('sessions', sessionsDouble(ctx, { byId: {} }) as never)
++      declareRoot(slots)
++      await ctx.plugin({ inject: [...inject], apply }).await()
++      const section = slots.entries('settings.section')[0]!
++      const presetCopy = section.inject?.()['presetCopy'] as AgentPresetSectionInjected['presetCopy']
++      const t = ctx.locale.bind('settings.agentPreset')
++      const preset = { id: 'test-reviewer', name: 'Original name', description: 'Original description' }
++      const read = () => presetDisplayText(preset, t, presetCopy)
++      const unregisterZh = ctx.locale.register('agentPreset.display.test-reviewer', 'zh', {
++        'presetDisplay.name': '审阅者',
++        'presetDisplay.description': '独立审查改动。',
++      })
++      const unregisterEn = ctx.locale.register('agentPreset.display.test-reviewer', 'en', {
++        'presetDisplay.name': 'Reviewer',
++      })
++      expect(read()).toEqual({ name: '审阅者', description: '独立审查改动。' })
++      ctx.locale.setLocale('en')
++      expect(read()).toEqual({ name: 'Reviewer', description: 'Original description' })
++      unregisterEn()
++      unregisterZh()
++      expect(read()).toEqual({ name: 'Original name', description: 'Original description' })
++    } finally {
++      await ctx.fiber.dispose()
++    }
++  })
++
+   it('registers into a declaration that arrives after apply', async () => {
+     const { ctx, slots } = await bench()
+     ctx.provide('sessions', sessionsDouble(ctx, { byId: {} }) as never)
