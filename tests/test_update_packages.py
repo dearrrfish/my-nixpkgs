@@ -1,10 +1,12 @@
 """Run the package update loop with isolated Git and release API fixtures."""
 
+import io
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
+import tarfile
 import tempfile
 import textwrap
 import unittest
@@ -43,6 +45,10 @@ class PackageUpdateTests(unittest.TestCase):
         dirty=False,
         pins=None,
         build_fail=False,
+        lock_version=None,
+        target_version="0.21.2",
+        src_no_change=False,
+        no_src_fail=False,
     ):
         workflow = WORKFLOW.read_text()
         block = workflow.split("        id: packages\n", 1)[1]
@@ -53,12 +59,35 @@ class PackageUpdateTests(unittest.TestCase):
             package_file = root / "pkgs/by-name" / package / "package.nix"
             package_file.parent.mkdir(parents=True)
             package_file.write_text("original\n")
+            lock_file = package_file.with_name("package-lock.json")
+            if lock_version is not None:
+                lock_file.write_text(
+                    json.dumps(
+                        {
+                            "name": "@deepseek-harness-tui/dsh-tui",
+                            "version": lock_version,
+                            "lockfileVersion": 3,
+                            "requires": True,
+                            "packages": {
+                                "": {
+                                    "name": "@deepseek-harness-tui/dsh-tui",
+                                    "version": lock_version,
+                                    "dependencies": {"chalk": "^6.0.0"},
+                                },
+                                "node_modules/chalk": {"version": "6.0.0"},
+                            },
+                        },
+                        indent=2,
+                    )
+                    + "\n"
+                )
             if pins:
                 package_file = package_file.with_name("release.json")
                 package_file.write_text(json.dumps({"version": pins, "hashes": {}}))
             scripts = root / ".github/scripts"
             scripts.mkdir(parents=True)
-            shutil.copy(GITHUB / "scripts/select-release.py", scripts)
+            for script_path in (GITHUB / "scripts").glob("*.py"):
+                shutil.copy(script_path, scripts)
             for args in [
                 ["init", "--quiet"],
                 ["config", "user.email", "test@example.invalid"],
@@ -74,14 +103,75 @@ class PackageUpdateTests(unittest.TestCase):
             if dirty:
                 package_file.write_text("user change\n")
             (root / "release.json").write_text(json.dumps(release))
+            mock_tarball = root / f"dsh-tui-{target_version}.tgz"
+            if lock_version is not None:
+                manifest = json.dumps(
+                    {
+                        "name": "@deepseek-harness-tui/dsh-tui",
+                        "version": target_version,
+                        "dependencies": {
+                            "chalk": "^6.0.0",
+                            "@dsh-std/core": "*",
+                        },
+                        "bundledDependencies": ["@dsh-std/core"],
+                        "devDependencies": {
+                            "@deepseek-ai/dsh-agent-loop": "0.3.0-rc.1",
+                        },
+                        "peerDependencies": {
+                            "@deepseek-ai/dsh-agent": "0.3.0-rc.1",
+                        },
+                        "optionalDependencies": {
+                            "@dsh-std/core": "0.1.0",
+                        },
+                    }
+                ).encode("utf-8")
+                with tarfile.open(mock_tarball, "w:gz") as tf:
+                    info = tarfile.TarInfo("package/package.json")
+                    info.size = len(manifest)
+                    tf.addfile(info, io.BytesIO(manifest))
+
+            mock_node = root / "mock-nodejs"
+            mock_node_bin = mock_node / "bin"
+            mock_node_bin.mkdir(parents=True)
+            (mock_node_bin / "npm").write_text(
+                "#!/usr/bin/env python3\n"
+                "import json, pathlib, sys\n"
+                "assert sys.argv[1:] == ['install', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'], sys.argv\n"
+                "manifest = json.loads(pathlib.Path('package.json').read_text())\n"
+                "assert manifest == {\n"
+                "    'name': '@deepseek-harness-tui/dsh-tui',\n"
+                f"    'version': {target_version!r},\n"
+                "    'dependencies': {'chalk': '^6.0.0'},\n"
+                "}, manifest\n"
+                "lock = json.loads(pathlib.Path('package-lock.json').read_text())\n"
+                "assert 'node_modules/chalk' in lock['packages'], lock\n"
+                f"lock['version'] = {target_version!r}\n"
+                f"lock['packages']['']['version'] = {target_version!r}\n"
+                "pathlib.Path('package-lock.json').write_text(json.dumps(lock, indent=2) + '\\n')\n"
+            )
+            (mock_node_bin / "npm").chmod(0o755)
+
             mock = root / "bin"
             mock.mkdir()
             (mock / "nix").write_text(
                 "#!/usr/bin/env bash\n"
-                'if [[ "$1 $2" == "eval --raw" ]]; then echo 0.17.1; exit 0; fi\n'
+                'if [[ "$1 $2" == "eval --raw" ]]; then echo "${TEST_EVAL_VERSION:-0.17.1}"; exit 0; fi\n'
                 'if [[ "$1" == eval ]]; then printf \'["%s"]\' "$TEST_PACKAGE"; exit 0; fi\n'
                 'printf "%s\\n" "$*" >> "$PWD/calls"\n'
-                'if [[ "$1" == build ]]; then exit "$TEST_BUILD_FAIL"; fi\n'
+                'if [[ "$1" == build ]]; then\n'
+                '  if [[ "$*" == *"nixpkgs#nodejs_24"* ]]; then echo "$TEST_MOCK_NODEJS"; exit 0; fi\n'
+                '  if [[ "$*" == *".src" ]]; then echo "$TEST_MOCK_TARBALL"; exit 0; fi\n'
+                '  exit "$TEST_BUILD_FAIL"\n'
+                "fi\n"
+                'if [[ "$*" == *"--src-only"* ]]; then\n'
+                '  if [[ "$TEST_SRC_NO_CHANGE" == "1" ]]; then exit "$TEST_FAIL"; fi\n'
+                '  printf "updated src\\n" > "pkgs/by-name/$TEST_PACKAGE/package.nix"\n'
+                '  exit "$TEST_FAIL"\n'
+                "fi\n"
+                'if [[ "$*" == *"--no-src"* ]]; then\n'
+                '  printf "updated src and npmDepsHash\\n" > "pkgs/by-name/$TEST_PACKAGE/package.nix"\n'
+                '  exit "$TEST_NO_SRC_FAIL"\n'
+                "fi\n"
                 'printf "partial update\\n" > "pkgs/by-name/$TEST_PACKAGE/package.nix"\n'
                 'exit "$TEST_FAIL"\n'
             )
@@ -99,11 +189,40 @@ class PackageUpdateTests(unittest.TestCase):
                     "TEST_PACKAGE": package,
                     "TEST_FAIL": str(int(fail)),
                     "TEST_BUILD_FAIL": str(int(build_fail)),
+                    "TEST_EVAL_VERSION": target_version,
+                    "TEST_MOCK_TARBALL": str(mock_tarball),
+                    "TEST_MOCK_NODEJS": str(mock_node),
+                    "TEST_SRC_NO_CHANGE": str(int(src_no_change)),
+                    "TEST_NO_SRC_FAIL": str(int(no_src_fail)),
                 },
                 text=True,
                 capture_output=True,
             )
             self.assertEqual(result.returncode, 0, result.stderr)
+            self.last_lock_content = (
+                lock_file.read_text() if lock_file.exists() else None
+            )
+            self.last_git_status = subprocess.run(
+                ["git", "status", "--porcelain", "--", f"pkgs/by-name/{package}"],
+                cwd=root,
+                check=True,
+                text=True,
+                capture_output=True,
+            ).stdout
+            self.last_commit_message = subprocess.run(
+                ["git", "log", "-1", "--format=%s"],
+                cwd=root,
+                check=True,
+                text=True,
+                capture_output=True,
+            ).stdout.strip()
+            self.last_commit_files = subprocess.run(
+                ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"],
+                cwd=root,
+                check=True,
+                text=True,
+                capture_output=True,
+            ).stdout.splitlines()
             return (
                 package_file.read_text(),
                 output.read_text(),
@@ -197,6 +316,60 @@ class PackageUpdateTests(unittest.TestCase):
         )
         self.assertEqual(output, "failed=0\n")
         self.assertIn("--version=8.0.47", calls)
+
+    def test_dsh_tui_updates_runtime_lockfile_and_commits(self):
+        content, output, calls = self.run_update(
+            "ds/dsh-tui", lock_version="0.21.1", target_version="0.21.2"
+        )
+        self.assertEqual(content, "updated src and npmDepsHash\n")
+        self.assertEqual(output, "failed=0\n")
+        self.assertIn("--flake ds/dsh-tui --src-only", calls)
+        self.assertIn("--flake ds/dsh-tui --no-src --version=skip", calls)
+        self.assertIn('.#packages.x86_64-linux."ds/dsh-tui"', calls)
+        lock = json.loads(self.last_lock_content)
+        self.assertEqual(lock["version"], "0.21.2")
+        self.assertEqual(lock["packages"][""]["version"], "0.21.2")
+        self.assertEqual(self.last_git_status, "")
+        self.assertEqual(
+            self.last_commit_message, "fix(pkgs): update dsh-tui to 0.21.2"
+        )
+        self.assertEqual(
+            sorted(self.last_commit_files),
+            [
+                "pkgs/by-name/ds/dsh-tui/package-lock.json",
+                "pkgs/by-name/ds/dsh-tui/package.nix",
+            ],
+        )
+
+    def test_dsh_tui_unchanged_skips_lockfile_and_build(self):
+        content, output, calls = self.run_update(
+            "ds/dsh-tui",
+            lock_version="0.21.1",
+            target_version="0.21.1",
+            src_no_change=True,
+        )
+        self.assertEqual(content, "original\n")
+        self.assertEqual(output, "failed=0\n")
+        self.assertIn("--flake ds/dsh-tui --src-only", calls)
+        self.assertNotIn("--no-src", calls)
+        self.assertNotIn("build --no-link", calls)
+        self.assertEqual(json.loads(self.last_lock_content)["version"], "0.21.1")
+        self.assertEqual(self.last_commit_message, "fixture")
+
+    def test_dsh_tui_build_failure_restores_package_and_lockfile(self):
+        content, output, calls = self.run_update(
+            "ds/dsh-tui",
+            lock_version="0.21.1",
+            target_version="0.21.2",
+            build_fail=True,
+        )
+        self.assertEqual(content, "original\n")
+        self.assertEqual(output, "failed=1\n")
+        self.assertIn("--no-src --version=skip", calls)
+        self.assertIn('.#packages.x86_64-linux."ds/dsh-tui"', calls)
+        self.assertEqual(json.loads(self.last_lock_content)["version"], "0.21.1")
+        self.assertEqual(self.last_git_status, "")
+        self.assertEqual(self.last_commit_message, "fixture")
 
 
 if __name__ == "__main__":
