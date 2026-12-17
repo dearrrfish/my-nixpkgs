@@ -29,13 +29,13 @@ stdenv.mkDerivation (
   {
     pname = "deepseek-harness";
     # Tracks upstream releases; keep in sync with apps/cli/package.json at `rev`.
-    version = "0.3.0-rc.2";
+    version = "0.3.0-rc.3";
 
     src = fetchFromGitHub {
       owner = "deepseek-ai";
       repo = "deepseek-harness";
-      rev = "dsh-v0.3.0-rc.2";
-      hash = "sha256-0c8NkpQYQ64CLh2zvP/I0w2QIeQYqSPijsOxE52qMNI=";
+      rev = "dsh-v0.3.0-rc.3";
+      hash = "sha256-m7FOBbAPgNjpGAnvKnW/aoqTJrDotoBnEResLqOdzLY=";
     };
 
     pnpmDeps = fetchPnpmDeps {
