@@ -317,6 +317,15 @@ class PackageUpdateTests(unittest.TestCase):
         self.assertEqual(output, "failed=0\n")
         self.assertIn("--version=8.0.47", calls)
 
+    def test_dsh_go_packages_skip_automated_updates(self):
+        for package in ("ds/dsh-go", "ds/dsh-go-relay", "ds/dsh-go-agent-host"):
+            with self.subTest(package=package):
+                content, output, calls = self.run_update(package)
+                self.assertEqual(content, "original\n")
+                self.assertEqual(output, "failed=0\n")
+                self.assertEqual(calls, "")
+                self.assertEqual(self.last_commit_message, "fixture")
+
     def test_dsh_tui_updates_runtime_lockfile_and_commits(self):
         content, output, calls = self.run_update(
             "ds/dsh-tui", lock_version="0.21.1", target_version="0.21.2"
