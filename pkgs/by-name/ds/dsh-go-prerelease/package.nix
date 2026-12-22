@@ -21,10 +21,10 @@
 #
 # VERIFY: re-check this pin when upstream publishes a newer `-run.N` release
 # that actually attaches a Linux x64 tarball, or when the web-entry defect is
-# fixed. Stable v2.2.0 and v2.3.0 already ship a Linux runner, so having a
-# runner is not a reason to prefer this preview channel; v2.2.0-run.2 still
-# carries the upstream `dshWebAccessProvider` limitation where "This computer"
-# returns NoDshWeb, and a newer build is not evidence that entry works.
+# fixed. The v2.2.0 release has a Linux binary although its source tag
+# predates the runner. The v2.3.0 tag includes the runner. v2.2.0-run.2
+# still carries the upstream `dshWebAccessProvider` limitation where
+# "This computer" returns NoDshWeb.
 {
   callPackage,
   useSystemNode ? true,
