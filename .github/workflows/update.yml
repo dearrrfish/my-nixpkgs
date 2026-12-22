@@ -98,6 +98,15 @@ jobs:
                 echo "::notice::$pkg is version-locked with the other DSH Go packages; update all three manually"
                 continue
                 ;;
+              ds/dsh-go-prerelease)
+                # Preview channel: only `-run.N` prereleases that actually attach
+                # a Linux x64 tarball belong here. nix-update follows
+                # releases.atom to the stable tag or to Android-only prereleases
+                # (for example v2.3.0-run.1), so the pin is bumped manually after
+                # checking the release assets (see docs/dsh-go.md).
+                echo "::notice::$pkg is the DSH Go preview channel; update it manually after checking for a Linux x64 tarball"
+                continue
+                ;;
               cl/cli-proxy-api)
                 # Releases become visible before all binary assets are uploaded.
                 if ! RELEASE=$(gh api repos/router-for-me/CLIProxyAPI/releases/latest); then

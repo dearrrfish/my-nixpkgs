@@ -18,9 +18,11 @@
         dsh-go-agent-host = packages."ds/dsh-go-agent-host";
       }
       // lib.optionalAttrs (system == "x86_64-linux") {
-        # The desktop bundle is published for Linux x64 only.
+        # The desktop bundles are published for Linux x64 only.
         dsh-go-smoke = packages."ds/dsh-go".tests.smoke;
         dsh-go-bundled-node-smoke = packages."ds/dsh-go".tests.bundled-node-smoke;
+        dsh-go-prerelease-smoke = packages."ds/dsh-go-prerelease".tests.smoke;
+        dsh-go-prerelease-bundled-node-smoke = packages."ds/dsh-go-prerelease".tests.bundled-node-smoke;
       };
     };
 }

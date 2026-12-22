@@ -104,6 +104,13 @@ let
       programs.dshGo.package = mockDshGo;
     }
   ];
+  guiPrereleaseHome = mkHomeWith [
+    inputs.self.homeManagerModules.dshGo
+    {
+      programs.dshGo.enable = true;
+      programs.dshGo.package = inputs.self.packages.${system}."ds/dsh-go-prerelease" or mockDshGo;
+    }
+  ];
   guiCliHome = mkHome [
     {
       programs.dshGo.enable = true;
@@ -215,8 +222,9 @@ let
       "fc/fcitx5-vocotype"
       "fr/freecontrol2"
     ]
-    # The desktop bundle is published for Linux x64 only.
+    # The desktop bundles are published for Linux x64 only.
     ++ lib.optional supportsDshGo "ds/dsh-go"
+    ++ lib.optional supportsDshGo "ds/dsh-go-prerelease"
     # The Darwin-only release binary; Linux keeps using the upstream flake.
     ++ lib.optional isDarwin "as/askhuman"
   );
@@ -254,6 +262,12 @@ let
     dshGoUnsupportedPlatformRejected = supportsDshGo || !evaluates guiHome;
     dshGoPackageOverride =
       if supportsDshGo then evaluates guiOverrideHome && hasPackage mockDshGo guiOverrideHome else true;
+    dshGoPrereleasePackageOverride =
+      if supportsDshGo then
+        evaluates guiPrereleaseHome
+        && hasPackage inputs.self.packages.${system}."ds/dsh-go-prerelease" guiPrereleaseHome
+      else
+        true;
     dshGoExtraEnv =
       !supportsDshGo
       || (

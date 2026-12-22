@@ -1,12 +1,14 @@
-# DSH Go (`ds/dsh-go`, `ds/dsh-go-relay`, `ds/dsh-go-agent-host`)
+# DSH Go (`ds/dsh-go`, `ds/dsh-go-prerelease`, `ds/dsh-go-relay`, `ds/dsh-go-agent-host`)
 
-[DSH Go](https://github.com/ccch1mneyyy/dsh-Go) is packaged as three separate
+[DSH Go](https://github.com/ccch1mneyyy/dsh-Go) is packaged as three stable
 packages with matching modules, so the desktop app, the blind relay, and the
-headless agent host can be enabled independently:
+headless agent host can be enabled independently. An optional
+`ds/dsh-go-prerelease` package exposes the Linux x64 desktop preview channel:
 
 | Package | Module | Option | Package platforms |
 | --- | --- | --- | --- |
 | `ds/dsh-go` | Home Manager `homeManagerModules.dshGo` | `programs.dshGo` | `x86_64-linux` only |
+| `ds/dsh-go-prerelease` | none (override `programs.dshGo.package`) | — | `x86_64-linux` only |
 | `ds/dsh-go-relay` | NixOS `nixosModules.dshGoRelay` | `services.dshGoRelay` | all flake systems |
 | `ds/dsh-go-agent-host` | Home Manager `homeManagerModules.dshGoAgentHost` | `programs.dshGoAgentHost` | all flake systems |
 
@@ -18,7 +20,8 @@ friends can be assigned to `package` explicitly.
 
 The desktop bundle is published by upstream as a prebuilt Linux x64 tarball.
 The relay and agent host are built from the pinned `v2.2.0` source tag and run on
-Nixpkgs' `nodejs_22`. The desktop package defaults to `useSystemNode = true`
+Nixpkgs' `nodejs_22`. The stable and preview desktop packages share
+`pkgs/by-name/ds/dsh-go/mk-dsh-go.nix` and default to `useSystemNode = true`
 (symlinks the bundled Node path to Nixpkgs' `nodejs_22`); pass
 `useSystemNode = false` to keep and patch upstream's bundled Node 22.24.0.
 
@@ -27,6 +30,46 @@ nix build '.#packages.x86_64-linux."ds/dsh-go"'
 nix build '.#packages.x86_64-linux."ds/dsh-go-relay"'
 nix build '.#packages.x86_64-linux."ds/dsh-go-agent-host"'
 ```
+
+## Preview channel (`ds/dsh-go-prerelease`)
+
+Upstream publishes preview builds as GitHub prereleases tagged
+`v<base>-run.<N>` ("DSH Run"). `ds/dsh-go-prerelease` packages the Linux x64
+desktop bundle from the newest non-draft prerelease that actually attaches a
+`dsh-go-linux-x64-<tag>.tar.gz` asset. It is currently pinned to `v2.2.0-run.2`:
+
+- `v2.3.0-run.1` is a newer prerelease, but it only ships an Android APK.
+- Stable `v2.2.0` and `v2.3.0` already ship Linux x64 desktop bundles; they
+  belong to the stable `ds/dsh-go` channel, not this preview channel.
+
+The preview bundle keeps upstream's Linux app ID
+(`io.github.ccch1mneyyy.dsh_go`) and desktop entry, and reuses the stable
+wrapper, install checks, and smoke tests through `mk-dsh-go.nix`. The tarball
+unpacks to `dsh-go-linux-x64-2.2.0` (named after the base app version, not the
+prerelease tag), which the package sets as `sourceRoot`. Upstream's
+`SHA256SUMS` asset only lists the Android APK, so the release asset digest from
+the GitHub API is the official checksum for the tarball.
+
+The stable `ds/dsh-go` default and the relay/agent-host trio are unchanged. To
+select the preview bundle on `x86_64-linux`, override the desktop package
+instead of installing both: the two packages share `bin/dsh_go` and the same
+desktop entry, so one profile cannot contain both. Because the app ID is the
+same, they also share the `~/.local/share/io.github.ccch1mneyyy.dsh_go` app data
+and `~/.dsh-go` runtime state; switching channels is not an isolated profile.
+
+```nix
+programs.dshGo.package = pkgs.local."ds/dsh-go-prerelease";
+```
+
+Build and smoke-test the preview bundle on its own:
+
+```sh
+nix build '.#packages.x86_64-linux."ds/dsh-go-prerelease"'
+nix build '.#packages.x86_64-linux."ds/dsh-go-prerelease".tests.smoke'
+nix build '.#packages.x86_64-linux."ds/dsh-go-prerelease".tests.bundled-node-smoke'
+```
+
+<!-- VERIFY: re-check the preview pin when upstream publishes a newer `-run.N` prerelease that actually attaches a Linux x64 tarball, or when upstream fixes the "This computer" DSH Web entry (`dshWebAccessProvider` returns `NoDshWeb` for `HostKind.computer` in v2.2.0, v2.2.0-run.2, and stable v2.3.0). Stable already ships a Linux runner, so a newer preview build is not evidence that the web entry works. -->
 
 ## Modules
 
@@ -165,13 +208,18 @@ whole is redistributable under AGPL-3.0 alone.
 
 ## Automated updates
 
-The scheduled update workflow intentionally skips `ds/dsh-go`, `ds/dsh-go-relay`,
-and `ds/dsh-go-agent-host`. In clean-copy probes, `nix-update` followed
-`releases.atom` from `2.2.0` to the prerelease `2.2.0-run.2` for all three
-packages, and each package resolves its own source or asset independently. The
-three pins are version-locked, while the desktop Linux tarball is a separately
-published asset built after the `v2.2.0` tag, so an update needs one
-synchronized manual review.
+The scheduled update workflow intentionally skips `ds/dsh-go`,
+`ds/dsh-go-prerelease`, `ds/dsh-go-relay`, and `ds/dsh-go-agent-host`. In
+clean-copy probes, `nix-update` followed `releases.atom` from `2.2.0` to the
+prerelease `2.2.0-run.2` for the stable trio, and each package resolves its own
+source or asset independently. The three stable pins are version-locked, while
+the desktop Linux tarball is a separately published asset built after the
+`v2.2.0` tag, so an update needs one synchronized manual review. For the
+preview channel, a clean-copy probe after `v2.3.0` and `v2.3.0-run.1` were
+published showed generic `nix-update` selecting `v2.3.0-run.1` (Android-only)
+from `releases.atom`; it also cannot edit the channel wrapper pin because the
+evaluated `src` position points into `mk-dsh-go.nix`. The preview pin is
+therefore bumped manually as described below.
 
 To bump the trio manually:
 
@@ -182,7 +230,20 @@ To bump the trio manually:
 1. Verify the source tag layout still contains `services/gateway-relay/` and
    `runtime/agent-host/`, then run the checks below.
 
-`tests/test_update_packages.py` covers the skip rule with the workflow fixture.
+To bump the preview channel manually:
+
+1. Pick the newest non-draft prerelease matching `v<X.Y.Z>-run.<N>` that has an
+   uploaded `dsh-go-linux-x64-<tag>.tar.gz` asset; skip stable tags and
+   prereleases that only attach Android assets (for example `v2.3.0-run.1`).
+1. Set `version` to the tag without the leading `v`, `hash` to the SRI form of
+   the release asset's `digest`, and `sourceRoot` to the directory the tarball
+   unpacks to (currently `dsh-go-linux-x64-2.2.0`, named after the base app
+   version) in `pkgs/by-name/ds/dsh-go-prerelease/package.nix`.
+1. Confirm the bundle still uses the `io.github.ccch1mneyyy.dsh_go` app ID and
+   desktop entry, then run the checks below.
+
+`tests/test_update_packages.py` covers the skip rules for the trio and the
+preview channel with the workflow fixture.
 
 ## Checks
 
@@ -192,11 +253,14 @@ system:
 - `checks.<system>.module-eval`: evaluates the three modules on the supported
   systems, covering disabled defaults, enabled activation derivations, default
   aggregation, package overrides, the desktop/agent-host mutex, CLI-only
-  coexistence, relay `environmentFile` store-path rejection, and invalid relay
-  inputs.
-- `checks.x86_64-linux.dsh-go-smoke` and `dsh-go-bundled-node-smoke`: verify the
-  desktop bundle layout, Node runtime selection, desktop entry/icon, wrapper
-  `PATH`/`XDG_DATA_DIRS`, and `ldd` resolution without launching the GUI.
+  coexistence, relay `environmentFile` store-path rejection, invalid relay
+  inputs, and the package set (the preview package is present only on
+  `x86_64-linux`).
+- `checks.x86_64-linux.dsh-go-smoke`, `dsh-go-bundled-node-smoke`,
+  `dsh-go-prerelease-smoke`, and `dsh-go-prerelease-bundled-node-smoke`: verify
+  the stable and preview desktop bundle layouts, Node runtime selection, desktop
+  entry/icon, wrapper `PATH`/`XDG_DATA_DIRS`, and `ldd` resolution without
+  launching the GUI.
 - `checks.<system>.dsh-go-relay-smoke`: starts the relay on loopback with an
   ephemeral port, checks `healthz` and the base-path 404, and verifies clean
   `SIGTERM` shutdown.
@@ -219,7 +283,10 @@ evaluation and `module-eval.drvPath` are checked on `x86_64-linux`,
 here. The following need a real target machine:
 
 - Launching the desktop GUI, checking the tray icon under the target desktop,
-  Secret Service storage, and Android/LAN/relay pairing on `minos`.
+  Secret Service storage, and Android/LAN/relay pairing on `minos`. This applies
+  to both the stable `ds/dsh-go` bundle and the preview
+  `ds/dsh-go-prerelease` bundle; the preview bundle is not launched by any
+  automated check.
 - Activating the real `systemd.user.services.dsh-go-agent-host` unit and
   `launchd.agents.dsh-go-agent-host` agent, confirming the host CLI discovers
   `dsh`, `claude`, `codex`, and `ssh` from the configured `PATH`, and checking
@@ -234,3 +301,5 @@ here. The following need a real target machine:
 <!-- VERIFY: activate dsh-go-agent-host on Linux and macOS and confirm host.json ownership, gateway binding, and clean SIGTERM/launchd restart behavior. -->
 
 <!-- VERIFY: launch the desktop app on x86_64-linux under the target desktop and verify tray, Secret Service, and pairing. -->
+
+<!-- VERIFY: re-check the preview channel pin when a newer `-run.N` release attaches a Linux x64 tarball, or when the upstream "This computer" DSH Web entry is fixed; stable already ships a Linux runner, and v2.2.0-run.2 still has the `dshWebAccessProvider` limitation. -->
