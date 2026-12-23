@@ -55,6 +55,7 @@
   libdrm,
   libepoxy,
   libgbm,
+  libgcrypt,
   libpulseaudio,
   libsecret,
   libxkbcommon,
@@ -184,6 +185,7 @@ else
           libdrm
           libepoxy
           libgbm
+          libgcrypt
           libpulseaudio
           libsecret
           libxkbcommon
