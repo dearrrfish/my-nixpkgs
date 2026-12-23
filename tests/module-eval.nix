@@ -233,6 +233,7 @@ let
     ++ lib.optional supportsDshGo "ds/dsh-go"
     ++ lib.optional supportsDshGo "ds/dsh-go-2.3.0"
     ++ lib.optional supportsDshGo "ds/dsh-go-prerelease"
+    ++ lib.optional supportsDshGo "fl/flutter-sdk-3_47_7-archive"
     # The Darwin-only release binary; Linux keeps using the upstream flake.
     ++ lib.optional isDarwin "as/askhuman"
   );
