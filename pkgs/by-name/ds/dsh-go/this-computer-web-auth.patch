@@ -1,0 +1,1763 @@
+diff --git a/app/lib/l10n/app_en.arb b/app/lib/l10n/app_en.arb
+index 2e866b5..29296de 100644
+--- a/app/lib/l10n/app_en.arb
++++ b/app/lib/l10n/app_en.arb
+@@ -11569,6 +11569,15 @@
+   "webPageClosed": "Page closed",
+   "webChatsWorkspaces": "Chats and workspaces",
+   "webRefresh": "Refresh",
++  "webPairingTitle": "Browser sign-in",
++  "webPairingInstructions": "In the browser, request sign-in. Compare its code with a request below before allowing it. Allowing grants full owner access.",
++  "webPairingWaiting": "Waiting for a browser request…",
++  "webPairingUnavailable": "Could not read or decide the request. Check the connection and retry.",
++  "webPairingDone": "Browser approved. Return to the browser.",
++  "webPairingDenied": "Browser request denied.",
++  "webPairingAllow": "Allow matching code",
++  "webPairingDeny": "Deny",
++  "webPairingClose": "Close",
+   "webOpenInBrowser": "Open in browser",
+   "webBrowserUnavailable": "Can’t open in browser",
+   "webReopen": "Reopen",
+diff --git a/app/lib/l10n/app_es.arb b/app/lib/l10n/app_es.arb
+index 3940ee4..588da97 100644
+--- a/app/lib/l10n/app_es.arb
++++ b/app/lib/l10n/app_es.arb
+@@ -11569,6 +11569,15 @@
+   "webPageClosed": "Página cerrada",
+   "webChatsWorkspaces": "Chats y espacios de trabajo",
+   "webRefresh": "Actualizar",
++  "webPairingTitle": "Inicio de sesión del navegador",
++  "webPairingInstructions": "Solicita acceso en el navegador y compara su código con una solicitud antes de permitirla. Permitir concede acceso completo de propietario.",
++  "webPairingWaiting": "Esperando una solicitud del navegador…",
++  "webPairingUnavailable": "No se pudo leer o decidir la solicitud. Comprueba la conexión y reintenta.",
++  "webPairingDone": "Navegador autorizado. Vuelve al navegador.",
++  "webPairingDenied": "Solicitud del navegador denegada.",
++  "webPairingAllow": "Permitir código coincidente",
++  "webPairingDeny": "Denegar",
++  "webPairingClose": "Cerrar",
+   "webOpenInBrowser": "Abrir en el navegador",
+   "webBrowserUnavailable": "No se puede abrir en el navegador",
+   "webReopen": "Volver a abrir",
+diff --git a/app/lib/l10n/app_ja.arb b/app/lib/l10n/app_ja.arb
+index 8b53041..34224bb 100644
+--- a/app/lib/l10n/app_ja.arb
++++ b/app/lib/l10n/app_ja.arb
+@@ -11569,6 +11569,15 @@
+   "webPageClosed": "ページが閉じられました",
+   "webChatsWorkspaces": "チャットとワークスペース",
+   "webRefresh": "更新",
++  "webPairingTitle": "ブラウザのサインイン",
++  "webPairingInstructions": "ブラウザでサインインを要求し、コードが以下の要求と一致することを確認してください。許可すると所有者の全権限が与えられます。",
++  "webPairingWaiting": "ブラウザの要求を待っています…",
++  "webPairingUnavailable": "要求を読み取れないか処理できません。接続を確認して再試行してください。",
++  "webPairingDone": "ブラウザを許可しました。ブラウザに戻ってください。",
++  "webPairingDenied": "ブラウザの要求を拒否しました。",
++  "webPairingAllow": "一致するコードを許可",
++  "webPairingDeny": "拒否",
++  "webPairingClose": "閉じる",
+   "webOpenInBrowser": "ブラウザで開く",
+   "webBrowserUnavailable": "ブラウザでは開けません",
+   "webReopen": "開き直す",
+diff --git a/app/lib/l10n/app_ko.arb b/app/lib/l10n/app_ko.arb
+index d487671..1d93168 100644
+--- a/app/lib/l10n/app_ko.arb
++++ b/app/lib/l10n/app_ko.arb
+@@ -11569,6 +11569,15 @@
+   "webPageClosed": "페이지가 닫혔어요",
+   "webChatsWorkspaces": "채팅 및 워크스페이스",
+   "webRefresh": "새로고침",
++  "webPairingTitle": "브라우저 로그인",
++  "webPairingInstructions": "브라우저에서 로그인을 요청하고 아래 요청의 코드가 일치하는지 확인하세요. 허용하면 소유자의 모든 권한이 부여됩니다.",
++  "webPairingWaiting": "브라우저 요청을 기다리는 중…",
++  "webPairingUnavailable": "요청을 읽거나 처리하지 못했어요. 연결을 확인하고 다시 시도하세요.",
++  "webPairingDone": "브라우저를 승인했어요. 브라우저로 돌아가세요.",
++  "webPairingDenied": "브라우저 요청을 거부했어요.",
++  "webPairingAllow": "일치하는 코드 허용",
++  "webPairingDeny": "거부",
++  "webPairingClose": "닫기",
+   "webOpenInBrowser": "브라우저에서 열기",
+   "webBrowserUnavailable": "브라우저에서 열 수 없어요",
+   "webReopen": "다시 열기",
+diff --git a/app/lib/l10n/app_ru.arb b/app/lib/l10n/app_ru.arb
+index 7b73f8a..557ee55 100644
+--- a/app/lib/l10n/app_ru.arb
++++ b/app/lib/l10n/app_ru.arb
+@@ -11569,6 +11569,15 @@
+   "webPageClosed": "Страница закрыта",
+   "webChatsWorkspaces": "Чаты и рабочие области",
+   "webRefresh": "Обновить",
++  "webPairingTitle": "Вход в браузере",
++  "webPairingInstructions": "Запросите вход в браузере и сравните код с запросом ниже. Разрешение даёт полный доступ владельца.",
++  "webPairingWaiting": "Ожидание запроса браузера…",
++  "webPairingUnavailable": "Не удалось прочитать или обработать запрос. Проверьте соединение и повторите.",
++  "webPairingDone": "Браузер одобрен. Вернитесь в браузер.",
++  "webPairingDenied": "Запрос браузера отклонён.",
++  "webPairingAllow": "Разрешить совпадающий код",
++  "webPairingDeny": "Отклонить",
++  "webPairingClose": "Закрыть",
+   "webOpenInBrowser": "Открыть в браузере",
+   "webBrowserUnavailable": "Нельзя открыть в браузере",
+   "webReopen": "Открыть снова",
+diff --git a/app/lib/l10n/app_zh.arb b/app/lib/l10n/app_zh.arb
+index adc10ae..a3d271c 100644
+--- a/app/lib/l10n/app_zh.arb
++++ b/app/lib/l10n/app_zh.arb
+@@ -24375,6 +24375,15 @@
+   "webPageClosed": "网页已关闭",
+   "webChatsWorkspaces": "对话与工作区",
+   "webRefresh": "刷新",
++  "webPairingTitle": "浏览器登录",
++  "webPairingInstructions": "请在浏览器请求登录，核对浏览器显示的代码与下方请求一致后再允许。允许后该浏览器拥有完整所有者权限。",
++  "webPairingWaiting": "正在等待浏览器请求…",
++  "webPairingUnavailable": "无法读取或处理请求，请检查连接后重试。",
++  "webPairingDone": "已批准浏览器登录，请返回浏览器。",
++  "webPairingDenied": "已拒绝浏览器登录请求。",
++  "webPairingAllow": "允许匹配的代码",
++  "webPairingDeny": "拒绝",
++  "webPairingClose": "关闭",
+   "webOpenInBrowser": "在浏览器打开",
+   "webBrowserUnavailable": "不能在浏览器打开",
+   "webReopen": "重新打开",
+diff --git a/app/lib/l10n/gen/app_localizations.dart b/app/lib/l10n/gen/app_localizations.dart
+index aae21a1..9a1415a 100644
+--- a/app/lib/l10n/gen/app_localizations.dart
++++ b/app/lib/l10n/gen/app_localizations.dart
+@@ -69547,6 +69547,60 @@ abstract class L10n {
+   /// **'刷新'**
+   String get webRefresh;
+ 
++  /// No description provided for @webPairingTitle.
++  ///
++  /// In zh, this message translates to:
++  /// **'浏览器登录'**
++  String get webPairingTitle;
++
++  /// No description provided for @webPairingInstructions.
++  ///
++  /// In zh, this message translates to:
++  /// **'请在浏览器请求登录，核对浏览器显示的代码与下方请求一致后再允许。允许后该浏览器拥有完整所有者权限。'**
++  String get webPairingInstructions;
++
++  /// No description provided for @webPairingWaiting.
++  ///
++  /// In zh, this message translates to:
++  /// **'正在等待浏览器请求…'**
++  String get webPairingWaiting;
++
++  /// No description provided for @webPairingUnavailable.
++  ///
++  /// In zh, this message translates to:
++  /// **'无法读取或处理请求，请检查连接后重试。'**
++  String get webPairingUnavailable;
++
++  /// No description provided for @webPairingDone.
++  ///
++  /// In zh, this message translates to:
++  /// **'已批准浏览器登录，请返回浏览器。'**
++  String get webPairingDone;
++
++  /// No description provided for @webPairingDenied.
++  ///
++  /// In zh, this message translates to:
++  /// **'已拒绝浏览器登录请求。'**
++  String get webPairingDenied;
++
++  /// No description provided for @webPairingAllow.
++  ///
++  /// In zh, this message translates to:
++  /// **'允许匹配的代码'**
++  String get webPairingAllow;
++
++  /// No description provided for @webPairingDeny.
++  ///
++  /// In zh, this message translates to:
++  /// **'拒绝'**
++  String get webPairingDeny;
++
++  /// No description provided for @webPairingClose.
++  ///
++  /// In zh, this message translates to:
++  /// **'关闭'**
++  String get webPairingClose;
++
+   /// No description provided for @webOpenInBrowser.
+   ///
+   /// In zh, this message translates to:
+diff --git a/app/lib/l10n/gen/app_localizations_en.dart b/app/lib/l10n/gen/app_localizations_en.dart
+index 7b49926..38d8468 100644
+--- a/app/lib/l10n/gen/app_localizations_en.dart
++++ b/app/lib/l10n/gen/app_localizations_en.dart
+@@ -40124,6 +40124,34 @@ class L10nEn extends L10n {
+   @override
+   String get webRefresh => 'Refresh';
+ 
++  @override
++  String get webPairingTitle => 'Browser sign-in';
++
++  @override
++  String get webPairingInstructions =>
++      'In the browser, request sign-in. Compare its code with a request below before allowing it. Allowing grants full owner access.';
++
++  @override
++  String get webPairingWaiting => 'Waiting for a browser request…';
++
++  @override
++  String get webPairingUnavailable => 'Could not read or decide the request. Check the connection and retry.';
++
++  @override
++  String get webPairingDone => 'Browser approved. Return to the browser.';
++
++  @override
++  String get webPairingDenied => 'Browser request denied.';
++
++  @override
++  String get webPairingAllow => 'Allow matching code';
++
++  @override
++  String get webPairingDeny => 'Deny';
++
++  @override
++  String get webPairingClose => 'Close';
++
+   @override
+   String get webOpenInBrowser => 'Open in browser';
+ 
+diff --git a/app/lib/l10n/gen/app_localizations_es.dart b/app/lib/l10n/gen/app_localizations_es.dart
+index 07de864..f15bf13 100644
+--- a/app/lib/l10n/gen/app_localizations_es.dart
++++ b/app/lib/l10n/gen/app_localizations_es.dart
+@@ -40793,6 +40793,34 @@ class L10nEs extends L10n {
+   @override
+   String get webRefresh => 'Actualizar';
+ 
++  @override
++  String get webPairingTitle => 'Inicio de sesión del navegador';
++
++  @override
++  String get webPairingInstructions =>
++      'Solicita acceso en el navegador y compara su código con una solicitud antes de permitirla. Permitir concede acceso completo de propietario.';
++
++  @override
++  String get webPairingWaiting => 'Esperando una solicitud del navegador…';
++
++  @override
++  String get webPairingUnavailable => 'No se pudo leer o decidir la solicitud. Comprueba la conexión y reintenta.';
++
++  @override
++  String get webPairingDone => 'Navegador autorizado. Vuelve al navegador.';
++
++  @override
++  String get webPairingDenied => 'Solicitud del navegador denegada.';
++
++  @override
++  String get webPairingAllow => 'Permitir código coincidente';
++
++  @override
++  String get webPairingDeny => 'Denegar';
++
++  @override
++  String get webPairingClose => 'Cerrar';
++
+   @override
+   String get webOpenInBrowser => 'Abrir en el navegador';
+ 
+diff --git a/app/lib/l10n/gen/app_localizations_ja.dart b/app/lib/l10n/gen/app_localizations_ja.dart
+index a6d8cd6..078269e 100644
+--- a/app/lib/l10n/gen/app_localizations_ja.dart
++++ b/app/lib/l10n/gen/app_localizations_ja.dart
+@@ -38379,6 +38379,33 @@ class L10nJa extends L10n {
+   @override
+   String get webRefresh => '更新';
+ 
++  @override
++  String get webPairingTitle => 'ブラウザのサインイン';
++
++  @override
++  String get webPairingInstructions => 'ブラウザでサインインを要求し、コードが以下の要求と一致することを確認してください。許可すると所有者の全権限が与えられます。';
++
++  @override
++  String get webPairingWaiting => 'ブラウザの要求を待っています…';
++
++  @override
++  String get webPairingUnavailable => '要求を読み取れないか処理できません。接続を確認して再試行してください。';
++
++  @override
++  String get webPairingDone => 'ブラウザを許可しました。ブラウザに戻ってください。';
++
++  @override
++  String get webPairingDenied => 'ブラウザの要求を拒否しました。';
++
++  @override
++  String get webPairingAllow => '一致するコードを許可';
++
++  @override
++  String get webPairingDeny => '拒否';
++
++  @override
++  String get webPairingClose => '閉じる';
++
+   @override
+   String get webOpenInBrowser => 'ブラウザで開く';
+ 
+diff --git a/app/lib/l10n/gen/app_localizations_ko.dart b/app/lib/l10n/gen/app_localizations_ko.dart
+index 36fbea6..e7c1281 100644
+--- a/app/lib/l10n/gen/app_localizations_ko.dart
++++ b/app/lib/l10n/gen/app_localizations_ko.dart
+@@ -38437,6 +38437,33 @@ class L10nKo extends L10n {
+   @override
+   String get webRefresh => '새로고침';
+ 
++  @override
++  String get webPairingTitle => '브라우저 로그인';
++
++  @override
++  String get webPairingInstructions => '브라우저에서 로그인을 요청하고 아래 요청의 코드가 일치하는지 확인하세요. 허용하면 소유자의 모든 권한이 부여됩니다.';
++
++  @override
++  String get webPairingWaiting => '브라우저 요청을 기다리는 중…';
++
++  @override
++  String get webPairingUnavailable => '요청을 읽거나 처리하지 못했어요. 연결을 확인하고 다시 시도하세요.';
++
++  @override
++  String get webPairingDone => '브라우저를 승인했어요. 브라우저로 돌아가세요.';
++
++  @override
++  String get webPairingDenied => '브라우저 요청을 거부했어요.';
++
++  @override
++  String get webPairingAllow => '일치하는 코드 허용';
++
++  @override
++  String get webPairingDeny => '거부';
++
++  @override
++  String get webPairingClose => '닫기';
++
+   @override
+   String get webOpenInBrowser => '브라우저에서 열기';
+ 
+diff --git a/app/lib/l10n/gen/app_localizations_ru.dart b/app/lib/l10n/gen/app_localizations_ru.dart
+index 6b977a8..342a594 100644
+--- a/app/lib/l10n/gen/app_localizations_ru.dart
++++ b/app/lib/l10n/gen/app_localizations_ru.dart
+@@ -42113,6 +42113,34 @@ class L10nRu extends L10n {
+   @override
+   String get webRefresh => 'Обновить';
+ 
++  @override
++  String get webPairingTitle => 'Вход в браузере';
++
++  @override
++  String get webPairingInstructions =>
++      'Запросите вход в браузере и сравните код с запросом ниже. Разрешение даёт полный доступ владельца.';
++
++  @override
++  String get webPairingWaiting => 'Ожидание запроса браузера…';
++
++  @override
++  String get webPairingUnavailable => 'Не удалось прочитать или обработать запрос. Проверьте соединение и повторите.';
++
++  @override
++  String get webPairingDone => 'Браузер одобрен. Вернитесь в браузер.';
++
++  @override
++  String get webPairingDenied => 'Запрос браузера отклонён.';
++
++  @override
++  String get webPairingAllow => 'Разрешить совпадающий код';
++
++  @override
++  String get webPairingDeny => 'Отклонить';
++
++  @override
++  String get webPairingClose => 'Закрыть';
++
+   @override
+   String get webOpenInBrowser => 'Открыть в браузере';
+ 
+diff --git a/app/lib/l10n/gen/app_localizations_zh.dart b/app/lib/l10n/gen/app_localizations_zh.dart
+index 2cb2eb1..24a36c9 100644
+--- a/app/lib/l10n/gen/app_localizations_zh.dart
++++ b/app/lib/l10n/gen/app_localizations_zh.dart
+@@ -38265,6 +38265,33 @@ class L10nZh extends L10n {
+   @override
+   String get webRefresh => '刷新';
+ 
++  @override
++  String get webPairingTitle => '浏览器登录';
++
++  @override
++  String get webPairingInstructions => '请在浏览器请求登录，核对浏览器显示的代码与下方请求一致后再允许。允许后该浏览器拥有完整所有者权限。';
++
++  @override
++  String get webPairingWaiting => '正在等待浏览器请求…';
++
++  @override
++  String get webPairingUnavailable => '无法读取或处理请求，请检查连接后重试。';
++
++  @override
++  String get webPairingDone => '已批准浏览器登录，请返回浏览器。';
++
++  @override
++  String get webPairingDenied => '已拒绝浏览器登录请求。';
++
++  @override
++  String get webPairingAllow => '允许匹配的代码';
++
++  @override
++  String get webPairingDeny => '拒绝';
++
++  @override
++  String get webPairingClose => '关闭';
++
+   @override
+   String get webOpenInBrowser => '在浏览器打开';
+ 
+diff --git a/app/lib/l10n/parts/web_en.arb b/app/lib/l10n/parts/web_en.arb
+index 9a1a99c..4e792b9 100644
+--- a/app/lib/l10n/parts/web_en.arb
++++ b/app/lib/l10n/parts/web_en.arb
+@@ -26,6 +26,15 @@
+   "webPageClosed": "Page closed",
+   "webChatsWorkspaces": "Chats and workspaces",
+   "webRefresh": "Refresh",
++  "webPairingTitle": "Browser sign-in",
++  "webPairingInstructions": "In the browser, request sign-in. Compare its code with a request below before allowing it. Allowing grants full owner access.",
++  "webPairingWaiting": "Waiting for a browser request…",
++  "webPairingUnavailable": "Could not read or decide the request. Check the connection and retry.",
++  "webPairingDone": "Browser approved. Return to the browser.",
++  "webPairingDenied": "Browser request denied.",
++  "webPairingAllow": "Allow matching code",
++  "webPairingDeny": "Deny",
++  "webPairingClose": "Close",
+   "webOpenInBrowser": "Open in browser",
+   "webBrowserUnavailable": "Can’t open in browser",
+   "webReopen": "Reopen",
+diff --git a/app/lib/l10n/parts/web_es.arb b/app/lib/l10n/parts/web_es.arb
+index 8cdfb82..8c4593e 100644
+--- a/app/lib/l10n/parts/web_es.arb
++++ b/app/lib/l10n/parts/web_es.arb
+@@ -26,6 +26,15 @@
+   "webPageClosed": "Página cerrada",
+   "webChatsWorkspaces": "Chats y espacios de trabajo",
+   "webRefresh": "Actualizar",
++  "webPairingTitle": "Inicio de sesión del navegador",
++  "webPairingInstructions": "Solicita acceso en el navegador y compara su código con una solicitud antes de permitirla. Permitir concede acceso completo de propietario.",
++  "webPairingWaiting": "Esperando una solicitud del navegador…",
++  "webPairingUnavailable": "No se pudo leer o decidir la solicitud. Comprueba la conexión y reintenta.",
++  "webPairingDone": "Navegador autorizado. Vuelve al navegador.",
++  "webPairingDenied": "Solicitud del navegador denegada.",
++  "webPairingAllow": "Permitir código coincidente",
++  "webPairingDeny": "Denegar",
++  "webPairingClose": "Cerrar",
+   "webOpenInBrowser": "Abrir en el navegador",
+   "webBrowserUnavailable": "No se puede abrir en el navegador",
+   "webReopen": "Volver a abrir",
+diff --git a/app/lib/l10n/parts/web_ja.arb b/app/lib/l10n/parts/web_ja.arb
+index 071c84e..2ee81f9 100644
+--- a/app/lib/l10n/parts/web_ja.arb
++++ b/app/lib/l10n/parts/web_ja.arb
+@@ -26,6 +26,15 @@
+   "webPageClosed": "ページが閉じられました",
+   "webChatsWorkspaces": "チャットとワークスペース",
+   "webRefresh": "更新",
++  "webPairingTitle": "ブラウザのサインイン",
++  "webPairingInstructions": "ブラウザでサインインを要求し、コードが以下の要求と一致することを確認してください。許可すると所有者の全権限が与えられます。",
++  "webPairingWaiting": "ブラウザの要求を待っています…",
++  "webPairingUnavailable": "要求を読み取れないか処理できません。接続を確認して再試行してください。",
++  "webPairingDone": "ブラウザを許可しました。ブラウザに戻ってください。",
++  "webPairingDenied": "ブラウザの要求を拒否しました。",
++  "webPairingAllow": "一致するコードを許可",
++  "webPairingDeny": "拒否",
++  "webPairingClose": "閉じる",
+   "webOpenInBrowser": "ブラウザで開く",
+   "webBrowserUnavailable": "ブラウザでは開けません",
+   "webReopen": "開き直す",
+diff --git a/app/lib/l10n/parts/web_ko.arb b/app/lib/l10n/parts/web_ko.arb
+index 90923f9..b542f8d 100644
+--- a/app/lib/l10n/parts/web_ko.arb
++++ b/app/lib/l10n/parts/web_ko.arb
+@@ -26,6 +26,15 @@
+   "webPageClosed": "페이지가 닫혔어요",
+   "webChatsWorkspaces": "채팅 및 워크스페이스",
+   "webRefresh": "새로고침",
++  "webPairingTitle": "브라우저 로그인",
++  "webPairingInstructions": "브라우저에서 로그인을 요청하고 아래 요청의 코드가 일치하는지 확인하세요. 허용하면 소유자의 모든 권한이 부여됩니다.",
++  "webPairingWaiting": "브라우저 요청을 기다리는 중…",
++  "webPairingUnavailable": "요청을 읽거나 처리하지 못했어요. 연결을 확인하고 다시 시도하세요.",
++  "webPairingDone": "브라우저를 승인했어요. 브라우저로 돌아가세요.",
++  "webPairingDenied": "브라우저 요청을 거부했어요.",
++  "webPairingAllow": "일치하는 코드 허용",
++  "webPairingDeny": "거부",
++  "webPairingClose": "닫기",
+   "webOpenInBrowser": "브라우저에서 열기",
+   "webBrowserUnavailable": "브라우저에서 열 수 없어요",
+   "webReopen": "다시 열기",
+diff --git a/app/lib/l10n/parts/web_ru.arb b/app/lib/l10n/parts/web_ru.arb
+index 49a9271..6faf70b 100644
+--- a/app/lib/l10n/parts/web_ru.arb
++++ b/app/lib/l10n/parts/web_ru.arb
+@@ -26,6 +26,15 @@
+   "webPageClosed": "Страница закрыта",
+   "webChatsWorkspaces": "Чаты и рабочие области",
+   "webRefresh": "Обновить",
++  "webPairingTitle": "Вход в браузере",
++  "webPairingInstructions": "Запросите вход в браузере и сравните код с запросом ниже. Разрешение даёт полный доступ владельца.",
++  "webPairingWaiting": "Ожидание запроса браузера…",
++  "webPairingUnavailable": "Не удалось прочитать или обработать запрос. Проверьте соединение и повторите.",
++  "webPairingDone": "Браузер одобрен. Вернитесь в браузер.",
++  "webPairingDenied": "Запрос браузера отклонён.",
++  "webPairingAllow": "Разрешить совпадающий код",
++  "webPairingDeny": "Отклонить",
++  "webPairingClose": "Закрыть",
+   "webOpenInBrowser": "Открыть в браузере",
+   "webBrowserUnavailable": "Нельзя открыть в браузере",
+   "webReopen": "Открыть снова",
+diff --git a/app/lib/l10n/parts/web_zh.arb b/app/lib/l10n/parts/web_zh.arb
+index 54ff24d..594939d 100644
+--- a/app/lib/l10n/parts/web_zh.arb
++++ b/app/lib/l10n/parts/web_zh.arb
+@@ -26,6 +26,15 @@
+   "webPageClosed": "网页已关闭",
+   "webChatsWorkspaces": "对话与工作区",
+   "webRefresh": "刷新",
++  "webPairingTitle": "浏览器登录",
++  "webPairingInstructions": "请在浏览器请求登录，核对浏览器显示的代码与下方请求一致后再允许。允许后该浏览器拥有完整所有者权限。",
++  "webPairingWaiting": "正在等待浏览器请求…",
++  "webPairingUnavailable": "无法读取或处理请求，请检查连接后重试。",
++  "webPairingDone": "已批准浏览器登录，请返回浏览器。",
++  "webPairingDenied": "已拒绝浏览器登录请求。",
++  "webPairingAllow": "允许匹配的代码",
++  "webPairingDeny": "拒绝",
++  "webPairingClose": "关闭",
+   "webOpenInBrowser": "在浏览器打开",
+   "webBrowserUnavailable": "不能在浏览器打开",
+   "webReopen": "重新打开",
+diff --git a/app/lib/remote/computer/computer_link.dart b/app/lib/remote/computer/computer_link.dart
+index bd7e331..8b45e44 100644
+--- a/app/lib/remote/computer/computer_link.dart
++++ b/app/lib/remote/computer/computer_link.dart
+@@ -17,6 +17,19 @@ typedef ComputerClientConnector = Future<DshClient> Function({
+ Future<DshClient> _defaultConnector({required Uri baseUri, required String token, required String hostHeader}) =>
+     DshClient.connect(baseUri: baseUri, token: token, hostHeader: hostHeader);
+ 
++/// The DSH Web of this computer on its own loopback: where it answers and the
++/// launch token that signs the page in. A paired computer's DSH is reached
++/// through its gateway, never exposed as this computer's local web page.
++final class ComputerDshWeb {
++  const ComputerDshWeb({required this.base, required this.token});
++
++  final Uri base;
++  final String token;
++
++  @override
++  String toString() => 'ComputerDshWeb($base)';
++}
++
+ /// A computer with an agent host: this one, or a paired one through its gateway. It gives the
+ /// client of the DSH there, and where the computer has none, a client of its agents alone: their
+ /// interface is the same, and [hasDsh] tells which it is (docs/design/desktop.md).
+@@ -72,6 +85,7 @@ class ComputerLink implements HostLink {
+   AgentsAddress? _address;
+   DshClient? _client;
+   String? _clientKey;
++  ComputerDshWeb? _localWeb;
+   bool _hasDsh = false;
+   bool _dshInstalled = false;
+   bool _dshStartSkipped = false;
+@@ -85,6 +99,10 @@ class ComputerLink implements HostLink {
+   /// The computer has a DSH and the client is of it.
+   bool get hasDsh => _hasDsh;
+ 
++  /// This computer's DSH Web on the loopback, once connected and running; null
++  /// for a paired computer or when the computer has no DSH.
++  ComputerDshWeb? get localWeb => _road.isThisComputer && _hasDsh && _status.isConnected ? _localWeb : null;
++
+   /// A DSH is on the computer, whether or not it runs.
+   bool get dshInstalled => _dshInstalled;
+ 
+@@ -272,10 +290,12 @@ class ComputerLink implements HostLink {
+   /// The client of the DSH at [dsh]; the one already there when nothing changed.
+   Future<DshClient> _useDsh(Uri base, DshOnComputer dsh) async {
+     final key = '$base ${dsh.token}';
++    final web = _road.isThisComputer ? ComputerDshWeb(base: base, token: dsh.token!) : null;
+     final existing = _client;
+     if (existing != null && _hasDsh && _clientKey == key && !_needsRelogin) {
+       // The same DSH behind the same port: its mux comes back through the same forward by itself.
+       existing.mux.reconnect();
++      _localWeb = web;
+       return existing;
+     }
+     final DshClient client;
+@@ -297,6 +317,7 @@ class ComputerLink implements HostLink {
+     }
+     _needsRelogin = false;
+     _publish(client, key, hasDsh: true);
++    _localWeb = web;
+     _watchMux(client);
+     return client;
+   }
+@@ -309,6 +330,7 @@ class ComputerLink implements HostLink {
+     if (existing != null && !_hasDsh && _clientKey == key) return existing;
+     unawaited(_muxSub?.cancel());
+     _muxSub = null;
++    _localWeb = null;
+     final client = DshClient(address.connect());
+     _publish(client, key, hasDsh: false);
+     return client;
+@@ -316,6 +338,7 @@ class ComputerLink implements HostLink {
+ 
+   void _publish(DshClient client, String key, {required bool hasDsh}) {
+     final old = _client;
++    if (!hasDsh) _localWeb = null;
+     _client = client..agentHost = agentHost;
+     _clientKey = key;
+     _hasDsh = hasDsh;
+@@ -343,6 +366,7 @@ class ComputerLink implements HostLink {
+     final agents = _agents;
+     final address = _address;
+     if (_closed || agents == null || address == null || !_status.isConnected) return;
++    _localWeb = null;
+     _road.dropDsh();
+     final dsh = await _findDsh(agents);
+     if (_closed || !identical(agents, _agents) || !_status.isConnected) return;
+@@ -465,6 +489,7 @@ class ComputerLink implements HostLink {
+   void _teardown() {
+     _probe?.cancel();
+     _probe = null;
++    _localWeb = null;
+     _agents?.close();
+     _agents = null;
+     _address = null;
+@@ -584,6 +609,7 @@ class ComputerLink implements HostLink {
+     await _road.close();
+     _agents?.close();
+     _agents = null;
++    _localWeb = null;
+     final client = _client;
+     _client = null;
+     if (client != null) await client.close().catchError((_) {});
+diff --git a/app/lib/remote/computer/computer_road.dart b/app/lib/remote/computer/computer_road.dart
+index 9a0cde5..1fa78a8 100644
+--- a/app/lib/remote/computer/computer_road.dart
++++ b/app/lib/remote/computer/computer_road.dart
+@@ -25,6 +25,11 @@ class AgentsAddress {
+ }
+ 
+ abstract interface class ComputerRoad {
++  /// True only for this computer's own loopback. A paired computer reaches its
++  /// DSH through a local forwarder too, but that page is never this computer's
++  /// local DSH Web.
++  bool get isThisComputer;
++
+   /// Told when the way is gone while the link is up (a gateway session that ended).
+   set onBroken(void Function(GatewayException reason)? listener);
+ 
+@@ -53,6 +58,9 @@ class LoopbackRoad implements ComputerRoad {
+ 
+   final Future<AgentHostPlace> Function() _place;
+ 
++  @override
++  bool get isThisComputer => true;
++
+   @override
+   set onBroken(void Function(GatewayException reason)? listener) {}
+ 
+@@ -93,6 +101,9 @@ class GatewayRoad implements ComputerRoad {
+   /// Notified with the initial path (when known) and when an in-band upgrade promotes to `p2p`.
+   final void Function(GatewayPath path)? onPath;
+ 
++  @override
++  bool get isThisComputer => false;
++
+   @override
+   void Function(GatewayException reason)? onBroken;
+ 
+diff --git a/app/lib/ui/web/browser_pairing.dart b/app/lib/ui/web/browser_pairing.dart
+new file mode 100644
+index 0000000..198570e
+--- /dev/null
++++ b/app/lib/ui/web/browser_pairing.dart
+@@ -0,0 +1,200 @@
++import 'dart:async';
++import 'dart:io';
++
++import 'package:dsh_client/dsh_client.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++
++import '../../l10n/l10n.dart';
++import '../../remote/computer/computer_link.dart';
++import '../../state/connection_state.dart';
++import '../../state/hosts_state.dart';
++
++/// The owner connection is always this computer's own DSH, never a gateway.
++final browserPairingClientProvider = Provider<DshClient? Function()>((ref) {
++  final link = ref.watch(hostLinkProvider(HostRef.thisComputer));
++  return () => link is ComputerLink && link.localWeb != null ? link.currentClient : null;
++});
++
++Future<void> showBrowserPairing(BuildContext context, Uri browserUrl) => showDialog<void>(
++  context: context,
++  builder: (_) => BrowserPairingDialog(browserUrl: browserUrl),
++);
++
++class BrowserPairingDialog extends ConsumerStatefulWidget {
++  const BrowserPairingDialog({super.key, required this.browserUrl});
++
++  final Uri browserUrl;
++
++  @override
++  ConsumerState<BrowserPairingDialog> createState() => _BrowserPairingDialogState();
++}
++
++class _BrowserPairingDialogState extends ConsumerState<BrowserPairingDialog> {
++  Timer? _timer;
++  List<_Request> _requests = [];
++  bool _failed = false;
++  bool _busy = false;
++  String? _decision;
++  DshClient? _requestClient;
++
++  @override
++  void initState() {
++    super.initState();
++    unawaited(_refresh());
++  }
++
++  @override
++  void dispose() {
++    _timer?.cancel();
++    super.dispose();
++  }
++
++  Future<void> _refresh() async {
++    final client = ref.read(browserPairingClientProvider)();
++    if (client == null) {
++      if (mounted) setState(() => _failed = true);
++      return;
++    }
++    try {
++      final result = await client.rpc.call('remoteConnection/pairingRequests') as Map;
++      final requests = (result['requests'] as List)
++          .map((row) => _Request.fromJson(row as Map))
++          .where((request) => request.isLocalTo(widget.browserUrl))
++          .toList();
++      final interval = result['pollIntervalMs'] as int;
++      if (!mounted || (_decision != null) || _busy) return;
++      if (!identical(client, ref.read(browserPairingClientProvider)())) throw StateError('connection changed');
++      setState(() {
++        _requests = requests;
++        _requestClient = client;
++        _failed = false;
++      });
++      _timer = Timer(Duration(milliseconds: interval), _refresh);
++    } catch (_) {
++      if (mounted && !(_decision != null)) {
++        setState(() {
++          _requests = [];
++          _failed = true;
++        });
++      }
++    }
++  }
++
++  Future<void> _decide(_Request request, String decision) async {
++    _timer?.cancel();
++    final client = ref.read(browserPairingClientProvider)();
++    if (client == null || !identical(client, _requestClient)) {
++      setState(() {
++        _requests = [];
++        _failed = true;
++      });
++      return;
++    }
++    setState(() => _busy = true);
++    try {
++      final result = await client.rpc.call('remoteConnection/decidePairing', {'id': request.id, 'decision': decision});
++      if (!mounted) return;
++      if (!identical(client, ref.read(browserPairingClientProvider)()) ||
++          result != (decision == 'allow' ? 'approved' : 'denied')) {
++        throw StateError('request unavailable');
++      }
++      setState(() {
++        _busy = false;
++        _decision = decision;
++        _requests = [];
++      });
++    } catch (_) {
++      if (mounted) {
++        setState(() {
++          _busy = false;
++          _failed = true;
++          _requests = [];
++        });
++      }
++    }
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final l = context.l10n;
++    return AlertDialog(
++      title: Text(l.webPairingTitle),
++      content: SizedBox(
++        width: 440,
++        child: SingleChildScrollView(
++          child: Column(
++            mainAxisSize: MainAxisSize.min,
++            crossAxisAlignment: CrossAxisAlignment.start,
++            children: [
++              Text(l.webPairingInstructions),
++              const SizedBox(height: 16),
++              if (_decision != null)
++                Text(_decision == 'allow' ? l.webPairingDone : l.webPairingDenied)
++              else if (_failed)
++                Text(l.webPairingUnavailable)
++              else if (_requests.isEmpty)
++                Text(l.webPairingWaiting)
++              else
++                for (final request in _requests)
++                  Card(
++                    child: Padding(
++                      padding: const EdgeInsets.all(12),
++                      child: Column(
++                        crossAxisAlignment: CrossAxisAlignment.start,
++                        children: [
++                          SelectableText(request.code, style: Theme.of(context).textTheme.headlineSmall),
++                          Text(request.authority),
++                          if (request.sourceIp != null) Text(request.sourceIp!),
++                          Wrap(
++                            spacing: 8,
++                            children: [
++                              TextButton(
++                                onPressed: _busy ? null : () => _decide(request, 'deny'),
++                                child: Text(l.webPairingDeny),
++                              ),
++                              FilledButton(
++                                onPressed: _busy ? null : () => _decide(request, 'allow'),
++                                child: Text(l.webPairingAllow),
++                              ),
++                            ],
++                          ),
++                        ],
++                      ),
++                    ),
++                  ),
++            ],
++          ),
++        ),
++      ),
++      actions: [
++        if (_failed)
++          TextButton(
++            onPressed: () {
++              setState(() => _failed = false);
++              unawaited(_refresh());
++            },
++            child: Text(l.webRefresh),
++          ),
++        TextButton(onPressed: () => Navigator.pop(context), child: Text(l.webPairingClose)),
++      ],
++    );
++  }
++}
++
++class _Request {
++  const _Request(this.id, this.code, this.authority, this.sourceIp);
++  factory _Request.fromJson(Map json) =>
++      _Request(json['id'] as String, json['code'] as String, json['authority'] as String, json['sourceIp'] as String?);
++  final String id;
++  final String code;
++  final String authority;
++  final String? sourceIp;
++
++  bool isLocalTo(Uri browserUrl) {
++    final source = sourceIp == null ? null : InternetAddress.tryParse(sourceIp!);
++    final mappedLoopback = sourceIp?.toLowerCase() == '::ffff:127.0.0.1';
++    final origin = Uri.tryParse(authority);
++    return origin != null && origin.origin == browserUrl.origin && (source?.isLoopback == true || mappedLoopback);
++  }
++}
+diff --git a/app/lib/ui/web/dsh_web_launcher.dart b/app/lib/ui/web/dsh_web_launcher.dart
+index 389f91c..5d46e22 100644
+--- a/app/lib/ui/web/dsh_web_launcher.dart
++++ b/app/lib/ui/web/dsh_web_launcher.dart
+@@ -1,8 +1,13 @@
++import 'dart:async';
++
+ import 'package:dsh_remote/dsh_remote.dart' show RemoteHostSession, RemoteTunnelCarrier;
+ import 'package:flutter/material.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:url_launcher/url_launcher.dart';
++import 'package:webview_flutter/webview_flutter.dart' show WebViewPlatform;
+ 
+ import '../../l10n/l10n.dart';
++import '../../remote/computer/computer_link.dart';
+ import '../../remote/ssh/ssh_link.dart';
+ import '../../state/android_features.dart';
+ import '../../state/connection_state.dart';
+@@ -13,6 +18,7 @@ import '../../state/remote_web_state.dart';
+ import '../../state/settings_state.dart';
+ import '../../state/ui_mode_state.dart';
+ import '../remote/remote_web/remote_web_page.dart';
++import 'browser_pairing.dart';
+ import 'local_web_screen.dart';
+ import 'web_target.dart';
+ import 'web_view_page.dart';
+@@ -38,6 +44,23 @@ final class SshDshWeb extends DshWebAccess {
+   final String hostName;
+ }
+ 
++/// This computer: the DSH Web its agent host runs on the loopback. Only this
++/// computer's own road can produce it; paired computers keep their own policy.
++///
++/// [url] carries the launch token for the in-app WebView. [browserUrl] is the
++/// bare loopback page for the system browser where there is no WebView: it
++/// reuses an already signed-in browser, and never puts the token in the
++/// browser process's arguments.
++final class ThisComputerDshWeb extends DshWebAccess {
++  const ThisComputerDshWeb(this.url, this.browserUrl, this.hostName);
++  final Uri url;
++  final Uri browserUrl;
++  final String hostName;
++
++  @override
++  String toString() => 'ThisComputerDshWeb($hostName, $browserUrl)';
++}
++
+ /// A DSH Remote host: its DSH Web through the Remote tunnel, on the live
+ /// Noise session ([RemoteWebPage]; Android and iPhone, the Host's Remote
+ /// plugin 0.6.6 or later with DSH Web running). It lands on the home page:
+@@ -54,6 +77,42 @@ final class NoDshWeb extends DshWebAccess {
+   final String reason;
+ }
+ 
++/// Whether this platform can show DSH Web inside the app. Desktop builds have
++/// no WebView plugin; there This computer's Web opens in the system browser
++/// with its bare loopback URL.
++bool get dshWebViewSupported => debugDshWebViewSupported ?? WebViewPlatform.instance != null;
++
++@visibleForTesting
++bool? debugDshWebViewSupported;
++
++/// Opens [url] in the system browser. Tests replace it to see what leaves the
++/// app.
++final externalUrlLauncherProvider = Provider<Future<bool> Function(Uri)>(
++  (ref) =>
++      (url) => launchUrl(url, mode: LaunchMode.externalApplication),
++);
++
++/// Opens [url] in the system browser; a failure says so instead of failing
++/// silently. Only credential-less loopback URLs belong here.
++Future<bool> openExternalUrl(BuildContext context, WidgetRef ref, Uri url) async {
++  var opened = false;
++  try {
++    opened = await ref.read(externalUrlLauncherProvider)(url);
++  } catch (_) {
++    // The browser or its launcher is unavailable: fall through to the notice.
++  }
++  if (!opened && context.mounted) {
++    ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(context.l10n.webBrowserUnavailable)));
++  }
++  return opened;
++}
++
++Future<void> openThisComputerWeb(BuildContext context, WidgetRef ref, Uri url) async {
++  if (await openExternalUrl(context, ref, url) && context.mounted) {
++    unawaited(showBrowserPairing(context, url));
++  }
++}
++
+ /// The active host's DSH Web, if it has one the app can reach.
+ final dshWebAccessProvider = Provider.autoDispose<DshWebAccess>((ref) {
+   final host = ref.watch(activeHostProvider);
+@@ -61,7 +120,25 @@ final dshWebAccessProvider = Provider.autoDispose<DshWebAccess>((ref) {
+     case HostKind.local:
+       return const LocalDshWeb();
+     case HostKind.computer:
+-      return NoDshWeb(appL10n.webConnectHostFirst(ref.watch(hostNameProvider(host)) ?? appL10n.commonRemoteHost));
++      final name = ref.watch(hostNameProvider(host)) ?? appL10n.commonRemoteHost;
++      if (!host.isThisComputer) return NoDshWeb(appL10n.webConnectHostFirst(name));
++      // Rebuild when the link connects, and when its DSH client is replaced
++      // (a restarted DSH gets a new port and token).
++      ref.watch(hostLinkStatusProvider(host));
++      ref.watch(readListLiveConnectionProvider);
++      final link = ref.watch(hostLinkProvider(host));
++      final web = link is ComputerLink ? link.localWeb : null;
++      if (web == null) {
++        return NoDshWeb(
++          link is ComputerLink && link.status.isConnected
++              ? appL10n.webHostUnavailable
++              : appL10n.webConnectHostFirst(name),
++        );
++      }
++      // This computer's own road is loopback; the bare URL reuses an
++      // already signed-in browser and carries no launch token.
++      final browserUrl = web.base.replace(path: '/', query: null, fragment: null);
++      return ThisComputerDshWeb(localWebUri(web.base.toString(), web.token), browserUrl, name);
+     case HostKind.relay:
+       final os = ref.watch(operatingSystemProvider);
+       if (os != 'android' && os != 'ios') return NoDshWeb(appL10n.webRelayUnavailable);
+@@ -137,6 +214,21 @@ void openDshWeb(BuildContext context, WidgetRef ref, {DshWebTarget target = cons
+         phoneLayout: ref.read(settingsProvider).webPhoneLayout,
+         openTarget: target,
+       );
++    case ThisComputerDshWeb(:final url, :final browserUrl, :final hostName):
++      if (!dshWebViewSupported) {
++        unawaited(openThisComputerWeb(context, ref, browserUrl));
++        return;
++      }
++      page = WebViewPage(
++        url: url,
++        title: context.l10n.webTitle,
++        subtitle: hostName,
++        dshWeb: true,
++        // A desktop window keeps DSH Web's own layout; the phone switch is for
++        // the phone's local engine and SSH pages.
++        phoneLayout: false,
++        openTarget: target,
++      );
+     case RelayDshWeb(:final carrier, :final session):
+       // One page at a time: a second tap while it is up adds nothing (a
+       // second open would revoke the first page's lease).
+diff --git a/app/lib/ui/web/web_home.dart b/app/lib/ui/web/web_home.dart
+index bc16a82..c2efd50 100644
+--- a/app/lib/ui/web/web_home.dart
++++ b/app/lib/ui/web/web_home.dart
+@@ -202,6 +202,22 @@ class _WebHomeState extends ConsumerState<WebHome> {
+         link: link,
+         onSession: onSession,
+       ),
++      ThisComputerDshWeb(:final url, :final browserUrl, :final hostName) =>
++        dshWebViewSupported
++            ? WebViewPage(
++                // A restarted DSH (new port/token) is a new page.
++                key: ValueKey((link, url)),
++                url: url,
++                title: context.l10n.webTitle,
++                subtitle: hostName,
++                dshWeb: true,
++                phoneLayout: false,
++                leading: _handle,
++                root: true,
++                link: link,
++                onSession: onSession,
++              )
++            : _BrowserWeb(browserUrl: browserUrl, handle: _handle),
+       // A new Noise session (a reconnect): a new page and lease.
+       RelayDshWeb(:final carrier, :final session) => RemoteWebPage(
+         key: ObjectKey(session),
+@@ -260,6 +276,41 @@ class _PetHostState extends ConsumerState<_PetHost> {
+   }
+ }
+ 
++/// This computer's DSH Web is running, but this desktop has no WebView
++/// plugin: the system browser is the way in. It gets the bare loopback URL
++/// (no launch token), so an already signed-in browser opens it directly.
++class _BrowserWeb extends ConsumerWidget {
++  const _BrowserWeb({required this.browserUrl, required this.handle});
++
++  final Uri browserUrl;
++  final Widget Function(double size) handle;
++
++  @override
++  Widget build(BuildContext context, WidgetRef ref) {
++    return AppPage(
++      title: context.l10n.commonWeb,
++      showLargeTitle: false,
++      actions: [handle(44)],
++      slivers: [
++        SliverFillRemaining(
++          hasScrollBody: false,
++          child: Padding(
++            padding: const EdgeInsets.only(bottom: 80),
++            child: Center(
++              child: EmptyView(
++                icon: AppIcons.webApp,
++                title: context.l10n.webTitle,
++                actionLabel: context.l10n.webOpenInBrowser,
++                onAction: () => unawaited(openThisComputerWeb(context, ref, browserUrl)),
++              ),
++            ),
++          ),
++        ),
++      ],
++    );
++  }
++}
++
+ /// The active host has no web page the app can reach right now (not yet
+ /// connected, a DSH Remote host without DSH Web, HarmonyOS over DSH Remote):
+ /// say so, with the handle's ways out at hand.
+@@ -271,6 +322,7 @@ class _NoWeb extends StatelessWidget {
+ 
+   @override
+   Widget build(BuildContext context) {
++    final title = context.l10n.webHostUnavailable;
+     return AppPage(
+       title: context.l10n.commonWeb,
+       showLargeTitle: false,
+@@ -281,7 +333,7 @@ class _NoWeb extends StatelessWidget {
+           child: Padding(
+             padding: const EdgeInsets.only(bottom: 80),
+             child: Center(
+-              child: EmptyView(icon: AppIcons.webApp, title: context.l10n.webHostUnavailable, message: reason),
++              child: EmptyView(icon: AppIcons.webApp, title: title, message: reason == title ? null : reason),
+             ),
+           ),
+         ),
+diff --git a/app/test/desktop/browser_pairing_test.dart b/app/test/desktop/browser_pairing_test.dart
+new file mode 100644
+index 0000000..d915146
+--- /dev/null
++++ b/app/test/desktop/browser_pairing_test.dart
+@@ -0,0 +1,130 @@
++import 'package:dsh_app/l10n/l10n.dart';
++import 'package:dsh_app/ui/web/browser_pairing.dart';
++import 'package:dsh_client/dsh_client.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++import '../chat/support/harness.dart';
++
++class _Carrier extends DshCarrier {
++  final calls = <(String, Map<String, Object?>)>[];
++  String decisionResult = 'approved';
++  bool secondRequest = false;
++
++  @override
++  String get kind => 'test';
++  @override
++  DshTracer? get tracer => null;
++  @override
++  Future<RpcResult> call(String endpoint, Map<String, Object?> args, {Duration? timeout}) async {
++    calls.add((endpoint, args));
++    if (endpoint == 'remoteConnection/pairingRequests') {
++      return RpcOk({
++        'requests': [
++          {'id': 'one', 'code': 'ABC-123', 'authority': 'http://127.0.0.1:4000', 'sourceIp': '127.0.0.1'},
++          if (secondRequest)
++            {'id': 'two', 'code': 'DEF-456', 'authority': 'http://127.0.0.1:4000', 'sourceIp': '127.0.0.1'},
++          {'id': 'other-port', 'code': 'OTHER-PORT', 'authority': 'http://127.0.0.1:4001', 'sourceIp': '127.0.0.1'},
++          {'id': 'remote', 'code': 'REMOTE-IP', 'authority': 'http://127.0.0.1:4000', 'sourceIp': '192.0.2.5'},
++          {'id': 'unknown', 'code': 'UNKNOWN-IP', 'authority': 'http://127.0.0.1:4000', 'sourceIp': null},
++        ],
++        'pollIntervalMs': 60000,
++      });
++    }
++    return RpcOk(decisionResult);
++  }
++
++  @override
++  Future<DshMuxLink> openLink(MuxOptions options) => throw UnimplementedError();
++  @override
++  Future<void> close() async {}
++}
++
++void main() {
++  setUp(() => AppLocale.use(AppLocale.zhCN));
++
++  testWidgets('shows pending code and sends allow only on explicit confirmation', (tester) async {
++    final carrier = _Carrier();
++    final client = DshClient.withCarrier(carrier);
++    await tester.pumpWidget(
++      testApp(
++        BrowserPairingDialog(browserUrl: Uri.parse('http://127.0.0.1:4000/')),
++        overrides: [browserPairingClientProvider.overrideWithValue(() => client)],
++      ),
++    );
++    await tester.pump();
++    expect(find.text('ABC-123'), findsOneWidget);
++    expect(find.text('OTHER-PORT'), findsNothing);
++    expect(find.text('REMOTE-IP'), findsNothing);
++    expect(find.text('UNKNOWN-IP'), findsNothing);
++    expect(carrier.calls, hasLength(1));
++    expect(carrier.calls.single.$1, 'remoteConnection/pairingRequests');
++    expect(carrier.calls.single.$2, isEmpty);
++    await tester.tap(find.text(appL10n.webPairingAllow));
++    await tester.pump();
++    expect(carrier.calls.last.$1, 'remoteConnection/decidePairing');
++    expect(carrier.calls.last.$2, {'id': 'one', 'decision': 'allow'});
++    expect(find.text(appL10n.webPairingDone), findsOneWidget);
++    await tester.pumpWidget(const SizedBox());
++  });
++
++  testWidgets('denial is sent only after the user selects it', (tester) async {
++    final carrier = _Carrier()
++      ..decisionResult = 'denied'
++      ..secondRequest = true;
++    final client = DshClient.withCarrier(carrier);
++    await tester.pumpWidget(
++      testApp(
++        BrowserPairingDialog(browserUrl: Uri.parse('http://127.0.0.1:4000/')),
++        overrides: [browserPairingClientProvider.overrideWithValue(() => client)],
++      ),
++    );
++    await tester.pump();
++    expect(carrier.calls, hasLength(1));
++    final card = find.ancestor(of: find.text('DEF-456'), matching: find.byType(Card));
++    await tester.ensureVisible(find.descendant(of: card, matching: find.text(appL10n.webPairingDeny)));
++    await tester.tap(find.descendant(of: card, matching: find.text(appL10n.webPairingDeny)));
++    await tester.pump();
++    expect(carrier.calls.last.$2, {'id': 'two', 'decision': 'deny'});
++    expect(find.text(appL10n.webPairingDenied), findsOneWidget);
++    expect(find.text(appL10n.webPairingDone), findsNothing);
++    await tester.pumpWidget(const SizedBox());
++  });
++
++  testWidgets('does not approve a request after the local connection changes', (tester) async {
++    final first = _Carrier();
++    final second = _Carrier();
++    var current = DshClient.withCarrier(first);
++    await tester.pumpWidget(
++      testApp(
++        BrowserPairingDialog(browserUrl: Uri.parse('http://127.0.0.1:4000/')),
++        overrides: [browserPairingClientProvider.overrideWithValue(() => current)],
++      ),
++    );
++    await tester.pump();
++    current = DshClient.withCarrier(second);
++    await tester.tap(find.text(appL10n.webPairingAllow));
++    await tester.pump();
++    expect(first.calls, hasLength(1));
++    expect(second.calls, isEmpty);
++    expect(find.text(appL10n.webPairingUnavailable), findsOneWidget);
++    await tester.pumpWidget(const SizedBox());
++  });
++
++  testWidgets('unavailable decision is not reported as success', (tester) async {
++    final carrier = _Carrier()..decisionResult = 'unavailable';
++    final client = DshClient.withCarrier(carrier);
++    await tester.pumpWidget(
++      testApp(
++        BrowserPairingDialog(browserUrl: Uri.parse('http://127.0.0.1:4000/')),
++        overrides: [browserPairingClientProvider.overrideWithValue(() => client)],
++      ),
++    );
++    await tester.pump();
++    await tester.tap(find.text(appL10n.webPairingAllow));
++    await tester.pump();
++    expect(find.text(appL10n.webPairingUnavailable), findsOneWidget);
++    expect(find.text(appL10n.webPairingDone), findsNothing);
++    await tester.pumpWidget(const SizedBox());
++  });
++}
+diff --git a/app/test/desktop/computer_link_test.dart b/app/test/desktop/computer_link_test.dart
+index c865bef..886111a 100644
+--- a/app/test/desktop/computer_link_test.dart
++++ b/app/test/desktop/computer_link_test.dart
+@@ -74,6 +74,9 @@ class _Road implements ComputerRoad {
+   var dshDrops = 0;
+   var closed = false;
+ 
++  @override
++  bool get isThisComputer => false;
++
+   @override
+   void Function(GatewayException reason)? onBroken;
+ 
+@@ -134,6 +137,25 @@ void main() {
+     return made;
+   }
+ 
++  ComputerLink loopbackLink() {
++    final made = ComputerLink(
++      road: LoopbackRoad(() async => AgentHostPlace(port: host.server.port, token: 'agents-token')),
++      name: 'This computer',
++      probeEvery: const Duration(milliseconds: 100),
++      backoff: Backoff(
++        initial: const Duration(milliseconds: 10),
++        max: const Duration(milliseconds: 20),
++        maxAttempts: 3,
++      ),
++      connectClient: ({required baseUri, required token, required hostHeader}) async {
++        clients.add('$token $hostHeader');
++        return DshClient(DshConnection(baseUri, hostHeader: hostHeader));
++      },
++    );
++    links.add(made);
++    return made;
++  }
++
+   setUp(() async {
+     host = await _Host.start();
+     road = _Road(host);
+@@ -178,6 +200,50 @@ void main() {
+     expect(host.seen.where((s) => s.startsWith('POST')), isEmpty);
+   });
+ 
++  test('this computer exposes its loopback DSH Web once connected with DSH', () async {
++    host.dsh = host.started;
++    final l = loopbackLink();
++    expect(l.localWeb, isNull);
++    await l.open();
++    expect(l.localWeb, isNotNull);
++    expect(l.localWeb!.base, Uri.parse('http://127.0.0.1:4000'));
++    expect(l.localWeb!.token, 'dsh-token');
++    expect(l.localWeb.toString(), isNot(contains('dsh-token')));
++    await l.close();
++    expect(l.localWeb, isNull);
++  });
++
++  test('a paired computer never exposes its DSH as this computer\'s local Web', () async {
++    host.dsh = host.started;
++    final l = link();
++    await l.open();
++    expect(l.hasDsh, isTrue);
++    expect(l.localWeb, isNull);
++  });
++
++  test('this computer without DSH has no local Web', () async {
++    host.dsh = {'v': 1, 'installed': false};
++    final l = loopbackLink();
++    await l.open();
++    expect(l.hasDsh, isFalse);
++    expect(l.localWeb, isNull);
++  });
++
++  test('a restarted DSH updates localWeb with its new port and token', () async {
++    host.dsh = host.started;
++    final l = loopbackLink();
++    final original = await l.open();
++    expect(l.localWeb!.base, Uri.parse('http://127.0.0.1:4000'));
++    final replaced = l.clients.first;
++    host.started = {'v': 1, 'installed': true, 'running': true, 'port': 4001, 'token': 'dsh-token-next'};
++    host.dsh = {'v': 1, 'installed': true, 'running': false};
++    original.mux.ready().ignore();
++    final next = await replaced.timeout(const Duration(seconds: 5));
++    expect(next, isNot(same(original)));
++    expect(l.localWeb!.base, Uri.parse('http://127.0.0.1:4001'));
++    expect(l.localWeb!.token, 'dsh-token-next');
++  });
++
+   test('DSH can be started later, and the new client is published', () async {
+     final l = link();
+     await l.open();
+diff --git a/app/test/desktop/this_computer_web_test.dart b/app/test/desktop/this_computer_web_test.dart
+new file mode 100644
+index 0000000..e11711f
+--- /dev/null
++++ b/app/test/desktop/this_computer_web_test.dart
+@@ -0,0 +1,207 @@
++// This computer's DSH Web: only its own loopback road may expose the running
++// local DSH, and never through a paired computer's gateway forwarder.
++
++import 'dart:convert';
++import 'dart:io';
++
++import 'package:dsh_app/l10n/l10n.dart';
++import 'package:dsh_app/remote/computer/computer_link.dart';
++import 'package:dsh_app/remote/computer/computer_road.dart';
++import 'package:dsh_app/remote/link_status.dart';
++import 'package:dsh_app/state/connection_state.dart';
++import 'package:dsh_app/state/hosts_state.dart' show ActiveHostController, HostRef, activeHostProvider;
++import 'package:dsh_app/state/read_list_identity.dart';
++import 'package:dsh_app/ui/web/dsh_web_launcher.dart';
++import 'package:dsh_client/dsh_client.dart';
++import 'package:dsh_remote/dsh_remote.dart' show GatewayException;
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++class _Host {
++  _Host._(this.server);
++
++  final HttpServer server;
++  Map<String, Object?> dsh = {'v': 1, 'installed': true, 'running': true, 'port': 4000, 'token': 'dsh-token'};
++
++  static Future<_Host> start() async {
++    final host = _Host._(await HttpServer.bind(InternetAddress.loopbackIPv4, 0));
++    host.server.listen((request) async {
++      final path = request.uri.path;
++      await request.drain<void>();
++      Object? body;
++      var status = 200;
++      if (path == '/dsh-go/v1/agent-host') {
++        body = {'v': 1, 'version': '2.1.0', 'build': 'abc'};
++      } else if (path == '/dsh-go/v1/dsh') {
++        body = host.dsh;
++      } else {
++        status = 404;
++      }
++      request.response
++        ..statusCode = status
++        ..headers.contentType = ContentType.json
++        ..write(jsonEncode(body ?? {}));
++      await request.response.close();
++    });
++    return host;
++  }
++
++  Uri get uri => Uri(scheme: 'http', host: '127.0.0.1', port: server.port);
++}
++
++/// A paired computer: its DSH answers on a local forwarder too, but that road
++/// is not this computer's loopback.
++class _PairedRoad implements ComputerRoad {
++  _PairedRoad(this.host);
++
++  final _Host host;
++
++  @override
++  bool get isThisComputer => false;
++
++  @override
++  set onBroken(void Function(GatewayException reason)? listener) {}
++
++  @override
++  Future<AgentsAddress> connectAgents() async => AgentsAddress(uri: host.uri, token: 'agents-token');
++
++  @override
++  Future<Uri> dshAddress(int port) async => Uri.parse('http://127.0.0.1:$port');
++
++  @override
++  void dropAgents() {}
++
++  @override
++  void dropDsh() {}
++
++  @override
++  void onConnected() {}
++
++  @override
++  Future<void> close() async {}
++}
++
++class _ThisActive extends ActiveHostController {
++  @override
++  HostRef build() => HostRef.thisComputer;
++}
++
++class _PairedActive extends ActiveHostController {
++  @override
++  HostRef build() => const HostRef.computer('peer');
++}
++
++void main() {
++  late _Host host;
++  final links = <ComputerLink>[];
++
++  setUp(() async {
++    AppLocale.use(AppLocale.zhCN);
++    host = await _Host.start();
++  });
++
++  tearDown(() async {
++    debugDshWebViewSupported = null;
++    for (final link in links) {
++      await link.close();
++    }
++    links.clear();
++    await host.server.close(force: true);
++  });
++
++  ComputerLink makeLink({bool thisComputer = true}) {
++    final link = ComputerLink(
++      road: thisComputer
++          ? LoopbackRoad(() async => AgentHostPlace(port: host.server.port, token: 'agents-token'))
++          : _PairedRoad(host),
++      name: 'Desk',
++      probeEvery: const Duration(milliseconds: 100),
++      backoff: Backoff(
++        initial: const Duration(milliseconds: 10),
++        max: const Duration(milliseconds: 20),
++        maxAttempts: 3,
++      ),
++      connectClient: ({required baseUri, required token, required hostHeader}) async =>
++          DshClient(DshConnection(baseUri, hostHeader: hostHeader)),
++    );
++    links.add(link);
++    return link;
++  }
++
++  ProviderContainer containerFor(ComputerLink link, {bool thisComputer = true}) {
++    final container = ProviderContainer(
++      overrides: [
++        activeHostProvider.overrideWith(thisComputer ? _ThisActive.new : _PairedActive.new),
++        hostLinkProvider.overrideWith((ref, host) => link),
++        hostNameProvider.overrideWith((ref, host) => 'Desk'),
++        readListLiveConnectionProvider.overrideWithValue(null),
++      ],
++    );
++    addTearDown(container.dispose);
++    return container;
++  }
++
++  test('This computer connected with DSH opens its loopback DSH Web', () async {
++    final link = makeLink();
++    await link.open();
++    final access = containerFor(link).read(dshWebAccessProvider);
++    expect(access, isA<ThisComputerDshWeb>());
++    final web = access as ThisComputerDshWeb;
++    expect(web.url, Uri.parse('http://127.0.0.1:4000/?token=dsh-token'));
++    expect(web.browserUrl, Uri.parse('http://127.0.0.1:4000/'));
++    expect(web.browserUrl.query, isEmpty);
++    expect(web.hostName, 'Desk');
++  });
++
++  test('without a WebView, This computer still exposes only its bare loopback browser URL', () async {
++    debugDshWebViewSupported = false;
++    final link = makeLink();
++    await link.open();
++    final access = containerFor(link).read(dshWebAccessProvider);
++    expect(access, isA<ThisComputerDshWeb>());
++    final web = access as ThisComputerDshWeb;
++    expect(web.browserUrl, Uri.parse('http://127.0.0.1:4000/'));
++    expect(web.browserUrl.query, isEmpty);
++    expect(web.browserUrl.toString(), isNot(contains('dsh-token')));
++    expect(web.toString(), isNot(contains('dsh-token')));
++  });
++
++  test('This computer connected without DSH says the page is unavailable', () async {
++    host.dsh = {'v': 1, 'installed': false};
++    final link = makeLink();
++    await link.open();
++    expect(link.status.isConnected, isTrue);
++    expect(link.hasDsh, isFalse);
++    final access = containerFor(link).read(dshWebAccessProvider);
++    expect(access, isA<NoDshWeb>());
++    expect((access as NoDshWeb).reason, appL10n.webHostUnavailable);
++  });
++
++  test('This computer not connected yet asks to connect first', () async {
++    final link = makeLink();
++    final access = containerFor(link).read(dshWebAccessProvider);
++    expect(access, isA<NoDshWeb>());
++    expect((access as NoDshWeb).reason, appL10n.webConnectHostFirst('Desk'));
++  });
++
++  test('a paired computer keeps its policy even when its DSH is connected', () async {
++    final link = makeLink(thisComputer: false);
++    await link.open();
++    expect(link.hasDsh, isTrue);
++    expect(link.localWeb, isNull);
++    final access = containerFor(link, thisComputer: false).read(dshWebAccessProvider);
++    expect(access, isA<NoDshWeb>());
++    expect((access as NoDshWeb).reason, appL10n.webConnectHostFirst('Desk'));
++  });
++
++  test('the access rebuilds once This computer connects', () async {
++    final link = makeLink();
++    final container = containerFor(link);
++    final sub = container.listen(dshWebAccessProvider, (_, _) {});
++    expect(container.read(dshWebAccessProvider), isA<NoDshWeb>());
++    await link.open();
++    await pumpEventQueue();
++    expect(container.read(dshWebAccessProvider), isA<ThisComputerDshWeb>());
++    sub.close();
++  });
++}
+diff --git a/app/test/desktop/this_computer_web_ui_test.dart b/app/test/desktop/this_computer_web_ui_test.dart
+new file mode 100644
+index 0000000..aa3a623
+--- /dev/null
++++ b/app/test/desktop/this_computer_web_ui_test.dart
+@@ -0,0 +1,115 @@
++// openDshWeb's two ways into This computer's DSH Web: the in-app WebView where
++// one exists, and the system browser with the bare loopback URL where it does
++// not (desktop Linux/Windows). The browser never gets the launch token.
++
++// ignore_for_file: depend_on_referenced_packages
++
++import 'package:dsh_app/l10n/l10n.dart';
++import 'package:dsh_app/ui/web/dsh_web_launcher.dart';
++import 'package:dsh_app/ui/web/web_view_page.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:shared_preferences/shared_preferences.dart';
++import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
++
++import '../chat/support/harness.dart';
++import '../web/support/fake_webview.dart';
++
++class _Opener extends ConsumerWidget {
++  const _Opener();
++
++  @override
++  Widget build(BuildContext context, WidgetRef ref) {
++    return Scaffold(
++      body: Center(
++        child: TextButton(onPressed: () => openDshWeb(context, ref), child: const Text('open')),
++      ),
++    );
++  }
++}
++
++void main() {
++  final url = Uri.parse('http://127.0.0.1:4000/?token=dsh-token');
++  final browserUrl = Uri.parse('http://127.0.0.1:4000/');
++
++  setUp(() {
++    AppLocale.use(AppLocale.zhCN);
++    SharedPreferences.setMockInitialValues({});
++  });
++
++  tearDown(() => debugDshWebViewSupported = null);
++
++  testWidgets('with a WebView, This computer opens in the app with its launch URL', (tester) async {
++    debugDshWebViewSupported = true;
++    WebViewPlatform.instance = FakeWebViewPlatform();
++    final launched = <Uri>[];
++    await tester.pumpWidget(
++      testApp(
++        const _Opener(),
++        overrides: [
++          dshWebAccessProvider.overrideWith((ref) => ThisComputerDshWeb(url, browserUrl, 'Desk')),
++          externalUrlLauncherProvider.overrideWithValue((uri) async {
++            launched.add(uri);
++            return true;
++          }),
++        ],
++      ),
++    );
++    await tester.pump();
++    await tester.tap(find.text('open'));
++    await tester.pump();
++    await tester.pump(const Duration(milliseconds: 400));
++    final page = tester.widget<WebViewPage>(find.byType(WebViewPage));
++    expect(page.url, url);
++    expect(page.subtitle, 'Desk');
++    expect(page.dshWeb, isTrue);
++    expect(page.phoneLayout, isFalse);
++    expect(launched, isEmpty);
++    await tester.pumpWidget(const SizedBox());
++    await tester.pump(const Duration(milliseconds: 500));
++  });
++
++  testWidgets('without a WebView, This computer opens the bare loopback URL in the system browser', (tester) async {
++    debugDshWebViewSupported = false;
++    final launched = <Uri>[];
++    await tester.pumpWidget(
++      testApp(
++        const _Opener(),
++        overrides: [
++          dshWebAccessProvider.overrideWith((ref) => ThisComputerDshWeb(url, browserUrl, 'Desk')),
++          externalUrlLauncherProvider.overrideWithValue((uri) async {
++            launched.add(uri);
++            return true;
++          }),
++        ],
++      ),
++    );
++    await tester.pump();
++    await tester.tap(find.text('open'));
++    await tester.pump();
++    expect(find.byType(WebViewPage), findsNothing);
++    expect(launched, [browserUrl]);
++    expect(launched.single.query, isEmpty);
++    expect(launched.single.toString(), isNot(contains('dsh-token')));
++  });
++
++  testWidgets('a failed browser launch says so instead of failing silently', (tester) async {
++    debugDshWebViewSupported = false;
++    await tester.pumpWidget(
++      testApp(
++        const _Opener(),
++        overrides: [
++          dshWebAccessProvider.overrideWith((ref) => ThisComputerDshWeb(url, browserUrl, 'Desk')),
++          externalUrlLauncherProvider.overrideWithValue((uri) async => false),
++        ],
++      ),
++    );
++    await tester.pump();
++    await tester.tap(find.text('open'));
++    await tester.pump();
++    await tester.pump(const Duration(milliseconds: 100));
++    expect(find.text(appL10n.webBrowserUnavailable), findsOneWidget);
++    expect(find.byType(WebViewPage), findsNothing);
++  });
++}
+diff --git a/app/test/remote/unified_hosts_test.dart b/app/test/remote/unified_hosts_test.dart
+index 2b70aba..280d815 100644
+--- a/app/test/remote/unified_hosts_test.dart
++++ b/app/test/remote/unified_hosts_test.dart
+@@ -138,6 +138,9 @@ class _FakeRoad implements ComputerRoad {
+   var connects = 0;
+   var closed = false;
+ 
++  @override
++  bool get isThisComputer => false;
++
+   @override
+   void Function(GatewayException reason)? onBroken;
+ 
+diff --git a/app/test/web/web_mode_test.dart b/app/test/web/web_mode_test.dart
+index c9cde29..3a2c53c 100644
+--- a/app/test/web/web_mode_test.dart
++++ b/app/test/web/web_mode_test.dart
+@@ -28,6 +28,7 @@ import 'package:flutter/material.dart';
+ import 'package:flutter/foundation.dart';
+ import 'package:flutter/services.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_riverpod/misc.dart' show Override;
+ import 'package:flutter_test/flutter_test.dart';
+ import 'package:shared_preferences/shared_preferences.dart';
+ import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
+@@ -110,6 +111,7 @@ Future<ProviderContainer> _pumpHome(
+   String? operatingSystem,
+   HostRef? startHost,
+   DshWebAccess Function(Ref)? access,
++  List<Override> extra = const [],
+ }) async {
+   _useWindow(tester, window);
+   _shares = _Native(tester, 'dsh/share', 'share');
+@@ -125,6 +127,7 @@ Future<ProviderContainer> _pumpHome(
+     ...harness.overrides,
+     if (operatingSystem != null) operatingSystemProvider.overrideWithValue(operatingSystem),
+     dshWebAccessProvider.overrideWith(access ?? (_) => SshDshWeb(_url, 'studio')),
++    ...extra,
+   ];
+   if (startHost != null) {
+     await tester.pumpWidget(testApp(const SizedBox(), overrides: overrides));
+@@ -561,6 +564,49 @@ void main() {
+     expect(find.byType(PetSettingsPage), findsOneWidget);
+   });
+ 
++  testWidgets('This computer opens its loopback DSH Web with the desktop layout', (tester) async {
++    final url = Uri.parse('http://127.0.0.1:4000/?token=t');
++    final browserUrl = Uri.parse('http://127.0.0.1:4000/');
++    await _pumpHome(
++      tester,
++      _windows.last,
++      access: (_) => ThisComputerDshWeb(url, browserUrl, 'This computer'),
++    );
++    final page = tester.widget<WebViewPage>(find.byType(WebViewPage));
++    expect(page.url, url);
++    expect(page.subtitle, 'This computer');
++    expect(page.dshWeb, isTrue);
++    expect(page.phoneLayout, isFalse);
++    expect(page.root, isTrue);
++    expect(page.leading, isNotNull);
++    expect(page.link, isNotNull);
++  });
++
++  testWidgets('This computer without a WebView opens its bare loopback URL in the browser', (tester) async {
++    debugDshWebViewSupported = false;
++    addTearDown(() => debugDshWebViewSupported = null);
++    final launched = <Uri>[];
++    final url = Uri.parse('http://127.0.0.1:4000/?token=t');
++    final browserUrl = Uri.parse('http://127.0.0.1:4000/');
++    await _pumpHome(
++      tester,
++      _windows.last,
++      access: (_) => ThisComputerDshWeb(url, browserUrl, 'This computer'),
++      extra: [
++        externalUrlLauncherProvider.overrideWithValue((uri) async {
++          launched.add(uri);
++          return true;
++        }),
++      ],
++    );
++    expect(find.byType(WebViewPage), findsNothing);
++    await tester.tap(find.text('在浏览器打开'));
++    await tester.pump();
++    expect(launched, [browserUrl]);
++    expect(launched.single.query, isEmpty);
++    expect(launched.single.toString(), isNot(contains('token')));
++  });
++
+   group('ModeHome', () {
+     Widget home() => ModeHome(native: const Text('原生首页'), web: (initial) => Text('网页首页 ${initial?.toJson()}'));
+ 

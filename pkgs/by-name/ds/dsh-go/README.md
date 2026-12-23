@@ -12,6 +12,17 @@ tests with their own `version`, `hash`, and `sourceRoot`. See
 [docs/dsh-go.md](../../../../docs/dsh-go.md) for the channel selection rules
 and update procedures.
 
+## Archived source patch
+
+`this-computer-web-auth.patch` combines the local web-entry and browser sign-in
+changes against upstream v2.3.0 commit `6887ed0eb319a85e6316b33834aa3fe3e88939b0`.
+SHA-256: `5d58294974ab4933c38de694288513139ae533e3ed135942b45f615227d7226b`.
+The binary packages do not apply this patch. The patched source passed targeted
+Flutter tests, but an offline Nix desktop bundle and real browser sign-in remain
+unverified.
+
+<!-- VERIFY: build a patched v2.3.0 desktop bundle in the Nix sandbox and test browser sign-in end to end before using it as the default. -->
+
 ## Packaging notes
 
 - Upstream's `v2.2.0` tag predates Linux desktop support. The GTK3 runner, tray,
