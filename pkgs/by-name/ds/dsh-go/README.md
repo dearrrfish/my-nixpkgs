@@ -17,11 +17,11 @@ and update procedures.
 `this-computer-web-auth.patch` combines the local web-entry and browser sign-in
 changes against upstream v2.3.0 commit `6887ed0eb319a85e6316b33834aa3fe3e88939b0`.
 SHA-256: `5d58294974ab4933c38de694288513139ae533e3ed135942b45f615227d7226b`.
-The binary packages do not apply this patch. The patched source passed targeted
-Flutter tests, but an offline Nix desktop bundle and real browser sign-in remain
-unverified.
+The published desktop outputs do not apply this patch. The experimental
+`patched-experiment.nix` builds patched AOT code offline and combines it with
+upstream's 2.3.0 runner and native plugins. It is not selected by any module.
 
-<!-- VERIFY: build a patched v2.3.0 desktop bundle in the Nix sandbox and test browser sign-in end to end before using it as the default. -->
+<!-- VERIFY: test the experimental bundle's browser sign-in and native plugins end to end before using it as the default. -->
 
 ## Packaging notes
 
