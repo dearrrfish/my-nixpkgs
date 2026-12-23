@@ -3,11 +3,14 @@
 Linux x64 desktop bundle for [DSH Go](https://github.com/ccch1mneyyy/dsh-Go).
 
 `package.nix` is the stable channel (`v2.2.0`) wrapper around the shared
-`mk-dsh-go.nix` builder. The preview channel package
-[`../dsh-go-prerelease`](../dsh-go-prerelease/package.nix) reuses the same
-builder, wrapper, install checks, and smoke tests with its own `version`,
-`hash`, and `sourceRoot`. See [docs/dsh-go.md](../../../../docs/dsh-go.md) for
-the preview selection rule and update procedure.
+`mk-dsh-go.nix` builder. The optional stable candidate
+[`../dsh-go-2.3.0`](../dsh-go-2.3.0/package.nix) packages the `v2.3.0` Linux
+bundle while the version-locked trio stays at `v2.2.0`; the preview channel
+[`../dsh-go-prerelease`](../dsh-go-prerelease/package.nix) packages
+`v2.2.0-run.2`. Both reuse the same builder, wrapper, install checks, and smoke
+tests with their own `version`, `hash`, and `sourceRoot`. See
+[docs/dsh-go.md](../../../../docs/dsh-go.md) for the channel selection rules
+and update procedures.
 
 ## Packaging notes
 

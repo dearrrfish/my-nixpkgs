@@ -21,6 +21,8 @@
         # The desktop bundles are published for Linux x64 only.
         dsh-go-smoke = packages."ds/dsh-go".tests.smoke;
         dsh-go-bundled-node-smoke = packages."ds/dsh-go".tests.bundled-node-smoke;
+        "dsh-go-2.3.0-smoke" = packages."ds/dsh-go-2.3.0".tests.smoke;
+        "dsh-go-2.3.0-bundled-node-smoke" = packages."ds/dsh-go-2.3.0".tests.bundled-node-smoke;
         dsh-go-prerelease-smoke = packages."ds/dsh-go-prerelease".tests.smoke;
         dsh-go-prerelease-bundled-node-smoke = packages."ds/dsh-go-prerelease".tests.bundled-node-smoke;
       };

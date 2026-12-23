@@ -2,7 +2,9 @@
 #
 # Pinned to the stable upstream release v2.2.0. The Linux x64 tarball is a
 # separately published asset built after the v2.2.0 tag; see mk-dsh-go.nix for
-# the shared packaging rationale and docs/dsh-go.md for the preview channel.
+# the shared packaging rationale and docs/dsh-go.md for the optional preview and
+# stable 2.3.0 candidate channels. The default trio stays at v2.2.0 until the
+# relay and agent-host pins are verified and bumped together.
 #
 # useSystemNode (default true) replaces data/node/node with a symlink to
 # Nixpkgs' nodejs_22. Override it to false to keep and autoPatchelf the bundled

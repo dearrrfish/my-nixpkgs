@@ -111,6 +111,13 @@ let
       programs.dshGo.package = inputs.self.packages.${system}."ds/dsh-go-prerelease" or mockDshGo;
     }
   ];
+  guiStableCandidateHome = mkHomeWith [
+    inputs.self.homeManagerModules.dshGo
+    {
+      programs.dshGo.enable = true;
+      programs.dshGo.package = inputs.self.packages.${system}."ds/dsh-go-2.3.0" or mockDshGo;
+    }
+  ];
   guiCliHome = mkHome [
     {
       programs.dshGo.enable = true;
@@ -224,6 +231,7 @@ let
     ]
     # The desktop bundles are published for Linux x64 only.
     ++ lib.optional supportsDshGo "ds/dsh-go"
+    ++ lib.optional supportsDshGo "ds/dsh-go-2.3.0"
     ++ lib.optional supportsDshGo "ds/dsh-go-prerelease"
     # The Darwin-only release binary; Linux keeps using the upstream flake.
     ++ lib.optional isDarwin "as/askhuman"
@@ -266,6 +274,12 @@ let
       if supportsDshGo then
         evaluates guiPrereleaseHome
         && hasPackage inputs.self.packages.${system}."ds/dsh-go-prerelease" guiPrereleaseHome
+      else
+        true;
+    dshGoStableCandidatePackageOverride =
+      if supportsDshGo then
+        evaluates guiStableCandidateHome
+        && hasPackage inputs.self.packages.${system}."ds/dsh-go-2.3.0" guiStableCandidateHome
       else
         true;
     dshGoExtraEnv =

@@ -346,6 +346,26 @@ class PackageUpdateTests(unittest.TestCase):
         self.assertEqual(calls, "")
         self.assertEqual(self.last_commit_message, "fixture")
 
+    def test_dsh_go_stable_candidate_skips_automated_updates(self):
+        # The opt-in 2.3.0 desktop candidate is pinned manually while the
+        # version-locked trio stays at 2.2.0. Generic nix-update would follow
+        # releases.atom to the Android-only v2.3.1 tag or bump it alone.
+        content, output, calls = self.run_update(
+            "ds/dsh-go-2.3.0",
+            release=[
+                release("v2.3.1", "dsh-go-2.3.1-arm64.apk"),
+                release(
+                    "v2.3.0",
+                    "dsh-go-linux-x64-2.3.0.tar.gz",
+                    "dsh-go-2.3.0-arm64.apk",
+                ),
+            ],
+        )
+        self.assertEqual(content, "original\n")
+        self.assertEqual(output, "failed=0\n")
+        self.assertEqual(calls, "")
+        self.assertEqual(self.last_commit_message, "fixture")
+
     def test_dsh_tui_updates_runtime_lockfile_and_commits(self):
         content, output, calls = self.run_update(
             "ds/dsh-tui", lock_version="0.21.1", target_version="0.21.2"

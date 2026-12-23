@@ -98,6 +98,15 @@ jobs:
                 echo "::notice::$pkg is version-locked with the other DSH Go packages; update all three manually"
                 continue
                 ;;
+              ds/dsh-go-2.3.0)
+                # Optional stable desktop candidate: the default trio stays
+                # version-locked at 2.2.0 until relay and agent-host are bumped
+                # together. Generic nix-update follows releases.atom to the
+                # Android-only v2.3.1 tag and cannot edit the wrapper pin in
+                # mk-dsh-go.nix, so bump this manually (see docs/dsh-go.md).
+                echo "::notice::$pkg is the DSH Go stable 2.3.0 desktop candidate; update it manually with the trio"
+                continue
+                ;;
               ds/dsh-go-prerelease)
                 # Preview channel: only `-run.N` prereleases that actually attach
                 # a Linux x64 tarball belong here. nix-update follows
