@@ -1,4 +1,9 @@
-{ runCommand, cli }:
+{
+  runCommand,
+  cli,
+  pubCache ? null,
+  testFlutterSdkDeps ? false,
+}:
 runCommand "flutter-sdk-offline-smoke" { nativeBuildInputs = [ cli ]; } ''
   export HOME="$TMPDIR/home" PUB_CACHE="$TMPDIR/pub-cache" CI=true
   mkdir -p "$HOME" "$PUB_CACHE" project
@@ -12,6 +17,27 @@ runCommand "flutter-sdk-offline-smoke" { nativeBuildInputs = [ cli ]; } ''
   dart pub get --offline
   dart compile exe main.dart -o smoke
   ./smoke
-  # VERIFY: Flutter pub get also requires the fixed flutter_tools pub cache.
+  ${
+    if pubCache == null then
+      ''
+        # VERIFY: Flutter pub get also requires the fixed flutter_tools pub cache.
+      ''
+    else
+      ''
+        cp -r ${pubCache}/hosted ${pubCache}/hosted-hashes "$PUB_CACHE/"
+        mkdir -p "$FLUTTER_ROOT/packages/flutter_tools/.dart_tool"
+        cp ${pubCache}/flutter_tools/.dart_tool/package_config.json "$FLUTTER_ROOT/packages/flutter_tools/.dart_tool/"
+        flutter pub get --offline
+        ${
+          if testFlutterSdkDeps then
+            ''
+              printf 'name: flutter_offline_smoke\nenvironment:\n  sdk: ">=3.13.0 <4.0.0"\ndependencies:\n  flutter:\n    sdk: flutter\n' > pubspec.yaml
+              flutter pub get --offline
+            ''
+          else
+            ""
+        }
+      ''
+  }
   touch "$out"
 ''

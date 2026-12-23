@@ -1,7 +1,7 @@
 # Linux CLI built from the pinned official SDK archive. This deliberately keeps
 # upstream's precompiled tools snapshot and Linux engine artifacts together.
-# VERIFY: Flutter pub get needs a fixed flutter_tools package config and its
-# dependencies; the release archive alone does not contain that pub cache.
+# Flutter pub get needs a fixed flutter_tools package config and its
+# dependencies; pub-cache.nix provides them for offline builds.
 # Only Dart and Linux engine binaries are patched. Commands that update stamps
 # require a writable SDK copy, as exercised by smoke.nix.
 {
