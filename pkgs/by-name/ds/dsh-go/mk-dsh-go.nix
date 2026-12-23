@@ -4,8 +4,8 @@
 # desktop support (GTK3 runner, tray, XDG autostart, tarball packaging) landed
 # after the tag in commit 48b1b70677da461f33e3f7ca9c9f83266a0694b9 (PR #4125),
 # and the release assets were uploaded afterwards. Package the published
-# portable bundle unchanged instead of building Flutter here: the app pins
-# Flutter 3.47.7 and its native hooks require network access.
+# portable bundle as the native runner; the default package additionally builds
+# patched Flutter AOT offline and overlays the application assets.
 #
 # The core protocol is AGPL-3.0-only. Brand and mascot assets in the bundle are
 # excluded from AGPL-3.0 by upstream's ASSETS.md. This recipe fetches the
@@ -20,6 +20,8 @@
   hash,
   description,
   sourceRoot ? "dsh-go-linux-x64-${version}",
+  postInstallExtra ? "",
+  sourceProvenance ? [ lib.sourceTypes.binaryNativeCode ],
   lib,
   stdenv,
   fetchurl,
@@ -240,6 +242,8 @@ else
           runHook postInstall
         '';
 
+        postInstall = postInstallExtra;
+
         preFixup = ''
           # libdartjni.so links libjvm.so and upstream's RUNPATH points at a Temurin
           # path. jdk17_headless keeps libjvm.so under lib/openjdk/lib/server, so add
@@ -322,7 +326,7 @@ else
           inherit description;
           homepage = "https://github.com/ccch1mneyyy/dsh-Go";
           license = lib.licenses.agpl3Only;
-          sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+          inherit sourceProvenance;
           mainProgram = "dsh_go";
           platforms = [ "x86_64-linux" ];
         };

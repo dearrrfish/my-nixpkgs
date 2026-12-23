@@ -52,7 +52,7 @@ binary; see [AskHuman](docs/askhuman.md) and
 
 DSH Go is split into `ds/dsh-go` (`programs.dshGo`), `ds/dsh-go-relay`
 (`services.dshGoRelay`), and `ds/dsh-go-agent-host` (`programs.dshGoAgentHost`),
-plus optional `ds/dsh-go-2.3.0` stable-candidate and `ds/dsh-go-prerelease`
+plus optional `ds/dsh-go-2.3.0` unmodified compatibility and `ds/dsh-go-prerelease`
 Linux x64 desktop packages selected through `programs.dshGo.package`. The
 desktop packages are Linux x64 only; the relay and agent host support all three
 flake systems. See [DSH Go](docs/dsh-go.md) for options, state ownership,

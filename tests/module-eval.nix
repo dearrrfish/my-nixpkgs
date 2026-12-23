@@ -268,6 +268,7 @@ let
 
     # dsh-go: enabled and overridden on x86_64-linux, rejected elsewhere.
     dshGoEnabled = if supportsDshGo then evaluates guiHome && hasPackage guiPackage guiHome else true;
+    dshGoDefaultVersion = !supportsDshGo || guiPackage.version == "2.3.0";
     dshGoUnsupportedPlatformRejected = supportsDshGo || !evaluates guiHome;
     dshGoPackageOverride =
       if supportsDshGo then evaluates guiOverrideHome && hasPackage mockDshGo guiOverrideHome else true;

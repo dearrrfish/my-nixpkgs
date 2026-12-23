@@ -2,41 +2,24 @@
 
 Linux x64 desktop bundle for [DSH Go](https://github.com/ccch1mneyyy/dsh-Go).
 
-`package.nix` is the stable channel (`v2.2.0`) wrapper around the shared
-`mk-dsh-go.nix` builder. The optional stable candidate
-[`../dsh-go-2.3.0`](../dsh-go-2.3.0/package.nix) packages the `v2.3.0` Linux
-bundle while the version-locked trio stays at `v2.2.0`; the preview channel
-[`../dsh-go-prerelease`](../dsh-go-prerelease/package.nix) packages
-`v2.2.0-run.2`. Both reuse the same builder, wrapper, install checks, and smoke
-tests with their own `version`, `hash`, and `sourceRoot`. See
-[docs/dsh-go.md](../../../../docs/dsh-go.md) for the channel selection rules
-and update procedures.
+`package.nix` builds patched v2.3.0 Flutter AOT offline and overlays it on
+the official Linux runner and plugins. The combined local web-entry and first
+browser pairing patch targets upstream commit `6887ed0eb319a85e6316b33834aa3fe3e88939b0`
+(SHA-256 `5d58294974ab4933c38de694288513139ae533e3ed135942b45f615227d7226b`).
+The unmodified [`../dsh-go-2.3.0`](../dsh-go-2.3.0/package.nix) output remains
+available, as does the independent preview. See [docs/dsh-go.md](../../../../docs/dsh-go.md).
 
-## Archived source patch
-
-`this-computer-web-auth.patch` combines the local web-entry and browser sign-in
-changes against upstream v2.3.0 commit `6887ed0eb319a85e6316b33834aa3fe3e88939b0`.
-SHA-256: `5d58294974ab4933c38de694288513139ae533e3ed135942b45f615227d7226b`.
-The published desktop outputs do not apply this patch. The experimental
-`patched-experiment.nix` builds patched AOT code offline and combines it with
-upstream's 2.3.0 runner and native plugins. It is not selected by any module.
-
-<!-- VERIFY: test the experimental bundle's browser sign-in and native plugins end to end before using it as the default. -->
+<!-- VERIFY: remove the combined patch and AOT overlay when upstream supplies the local browser entry and first pairing; verify real desktop behavior. -->
 
 ## Packaging notes
 
-- Upstream's `v2.2.0` tag predates Linux desktop support. The GTK3 runner, tray,
-  XDG autostart, and tarball packaging were added in commit
-  `48b1b70677da461f33e3f7ca9c9f83266a0694b9` (PR #4125), and the release assets
-  were uploaded after the tag. This package fetches that published portable
-  bundle and keeps its layout intact under `$out/libexec/dsh-go/`.
 - The core protocol is AGPL-3.0-only. Brand and mascot assets in the bundle are
   excluded from AGPL-3.0 by upstream's
   [ASSETS.md](https://github.com/ccch1mneyyy/dsh-Go/blob/v2.2.0/ASSETS.md) and
   remain all rights reserved. Upstream allows using them to build, test, and run
   the project and asks modified or derivative republishers to use their own name
   and assets; it does not grant a general right to republish the brand assets.
-  This package installs the unmodified upstream bundle for local use without
+  This package modifies the upstream bundle for local use without
   renaming or rebranding it. Do not treat the bundle as redistributable under
   AGPL-3.0 alone; review upstream's terms before republishing or shipping a
   fork.

@@ -1,6 +1,4 @@
-# Experimental Linux AOT build using the official SDK and a locked pub cache.
-# VERIFY: integrate the output with a matching Linux runner and native plugins,
-# then build and exercise the complete patched desktop bundle in a Nix sandbox.
+# Linux AOT build using the official SDK and a locked pub cache.
 {
   runCommand,
   cli,
