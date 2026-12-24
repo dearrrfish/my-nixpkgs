@@ -4,11 +4,11 @@
   fetchurl,
 }:
 let
-  version = "8.1.36";
+  version = "8.1.37";
   sources = {
     x86_64-linux = {
       url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v${version}/CLIProxyAPI_${version}_linux_amd64.tar.gz";
-      hash = "sha256-3vX72KX5XiVDDsmPiG7nknUc3c6ZT3RpvXWHyWNxNjI=";
+      hash = "sha256-5j6JMEo746QzUazGogS2qEtUdZziIPrlPn6Z/aVUgEQ=";
     };
     aarch64-linux = {
       url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v${version}/CLIProxyAPI_${version}_linux_arm64.tar.gz";
