@@ -1,4 +1,7 @@
 # Aggregation root reserved for reusable Home Manager modules.
 {
-  imports = [ ];
+  imports = [
+    ./dsh-go.nix
+    ./dsh-go-agent-host.nix
+  ];
 }

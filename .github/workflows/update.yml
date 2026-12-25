@@ -89,6 +89,28 @@ jobs:
                 FAILED=1
                 continue
                 ;;
+              ds/dsh-go|ds/dsh-go-relay|ds/dsh-go-agent-host)
+                # The desktop patch and Linux asset need manual review; relay
+                # and agent-host are independent source pins. nix-update can
+                # select prereleases or releases without a Linux asset.
+                echo "::notice::$pkg requires a manual DSH Go update review"
+                continue
+                ;;
+              ds/dsh-go-2.3.0)
+                # Preserve the unmodified 2.3.0 compatibility output for
+                # existing consumers; maintain it manually.
+                echo "::notice::$pkg is the DSH Go 2.3.0 compatibility output; maintain it manually"
+                continue
+                ;;
+              ds/dsh-go-prerelease)
+                # Preview channel: only `-run.N` prereleases that actually attach
+                # a Linux x64 tarball belong here. nix-update follows
+                # releases.atom to the stable tag or to Android-only prereleases
+                # (for example v2.3.0-run.1), so the pin is bumped manually after
+                # checking the release assets (see docs/dsh-go.md).
+                echo "::notice::$pkg is the DSH Go preview channel; update it manually after checking for a Linux x64 tarball"
+                continue
+                ;;
               cl/cli-proxy-api)
                 # Releases become visible before all binary assets are uploaded.
                 if ! RELEASE=$(gh api repos/router-for-me/CLIProxyAPI/releases/latest); then

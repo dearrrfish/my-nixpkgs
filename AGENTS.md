@@ -41,7 +41,7 @@ or paths exist here.
 
 - `modules/home-manager/`: reusable HM modules (aggregation root).
 
-- `modules/nixos/`: system-module aggregation root (currently empty).
+- `modules/nixos/`: reusable system modules and their aggregation root.
 
 - `tests/`: real module evaluation and package update workflow fixtures.
 

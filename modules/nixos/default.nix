@@ -1,4 +1,6 @@
-# Aggregation root reserved for future NixOS modules.
+# Aggregation root reserved for reusable NixOS modules.
 {
-  imports = [ ];
+  imports = [
+    ./dsh-go-relay.nix
+  ];
 }
