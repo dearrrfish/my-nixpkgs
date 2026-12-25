@@ -9,11 +9,8 @@
   extraLock ? null,
 }:
 let
-  lock = lib.importJSON (
-    runCommand "flutter-tools-lock.json" { nativeBuildInputs = [ yq ]; } ''
-      yq '.' ${cli}/packages/flutter_tools/pubspec.lock > "$out"
-    ''
-  );
+  lockFile = ./flutter-tools-pubspec.lock.json;
+  lock = lib.importJSON lockFile;
   data = pub2nix.readPubspecLock {
     src = cli;
     packageRoot = "packages/flutter_tools";
@@ -55,7 +52,11 @@ assert lib.all (pkg: pkg.source == "hosted" && pkg.description.url == "https://p
   builtins.attrValues lock.packages
 );
 assert lib.all (pkg: pkg.description.url == "https://pub.dev") (builtins.attrValues extraPackages);
-runCommand "flutter-tools-offline-pub-cache" { } ''
+runCommand "flutter-tools-offline-pub-cache" { nativeBuildInputs = [ yq ]; } ''
+  diff -u <(yq -S '.' ${lockFile}) <(yq -S '.' ${cli}/packages/flutter_tools/pubspec.lock) || {
+    echo "flutter-tools-pubspec.lock.json is out of sync with ${cli}/packages/flutter_tools/pubspec.lock" >&2
+    exit 1
+  }
   mkdir -p "$out/hosted/pub.dev" "$out/hosted-hashes/pub.dev" "$out/flutter_tools/.dart_tool"
   ${lib.concatStringsSep "\n" (
     lib.mapAttrsToList (name: src: ''

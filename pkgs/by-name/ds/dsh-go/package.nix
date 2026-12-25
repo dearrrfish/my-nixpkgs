@@ -17,7 +17,11 @@ let
     rev = "6887ed0eb319a85e6316b33834aa3fe3e88939b0";
     hash = "sha256-SAIfWdQtE7VRUJu+phosvryvSG1qgZksfscmgPFJx98=";
   };
-  src = runCommand "dsh-go-2.3.0-web-auth-source" { } ''
+  src = runCommand "dsh-go-2.3.0-web-auth-source" { nativeBuildInputs = [ yq ]; } ''
+    diff -u <(yq -S '.' ${lockFile}) <(yq -S '.' ${upstream}/app/pubspec.lock) || {
+      echo "pubspec.lock.json is out of sync with ${upstream}/app/pubspec.lock" >&2
+      exit 1
+    }
     cp -r ${upstream} "$out"
     chmod -R u+w "$out"
     cd "$out"
@@ -26,11 +30,8 @@ let
   sdkDir = ../../fl/flutter-sdk-3_47_7-archive;
   archive = callPackage (sdkDir + "/package.nix") { };
   cli = callPackage (sdkDir + "/cli.nix") { inherit archive; };
-  lock = lib.importJSON (
-    runCommand "dsh-go-app-lock.json" { nativeBuildInputs = [ yq ]; } ''
-      yq '.' ${upstream}/app/pubspec.lock > "$out"
-    ''
-  );
+  lockFile = ./pubspec.lock.json;
+  lock = lib.importJSON lockFile;
   pubCache = callPackage (sdkDir + "/pub-cache.nix") {
     inherit cli;
     extraLock = lock;
