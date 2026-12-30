@@ -15,17 +15,17 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "dsh-tui";
-  version = "0.22.1";
+  version = "0.22.2";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/@deepseek-harness-tui/dsh-tui/-/dsh-tui-${finalAttrs.version}.tgz";
-    hash = "sha256-rsZRPTtKIEnxi8NkSy61cmYB2+NUe6cY8kWHzNdLOsQ=";
+    hash = "sha256-kr/bBpqo2sRAy+D2D0cwTC7nkzcbiJ900oZ52QKew+s=";
   };
 
   sourceRoot = "package";
   nodejs = nodejs_24;
   dontNpmBuild = true;
-  npmDepsHash = "sha256-2AhlVC4d9y1eI9cwG13w9KeGXfm23sOEtRikMQNUQ8E=";
+  npmDepsHash = "sha256-EfjmQwoZIe0wouhtM29gUQgc3/X85RPcQiIkYYZIWEE=";
   nativeBuildInputs = [ makeWrapper ];
 
   # The npm release contains compiled code and bundles @dsh-std and
