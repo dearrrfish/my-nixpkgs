@@ -29,20 +29,20 @@ stdenv.mkDerivation (
   {
     pname = "deepseek-harness";
     # Tracks upstream releases; keep in sync with apps/cli/package.json at `rev`.
-    version = "0.4.0-rc.1";
+    version = "0.4.1-alpha.1";
 
     src = fetchFromGitHub {
       owner = "deepseek-ai";
       repo = "deepseek-harness";
-      rev = "dsh-v0.4.0-rc.1";
-      hash = "sha256-fO7UZ9zC24xg3L3VU87txVGT3Oc0++QlrSxGziH7uEA=";
+      rev = "dsh-v0.4.1-alpha.1";
+      hash = "sha256-hQLO+X380F7ysHygtkFx6XGAzvgXtQpyP6Yt4beTX4U=";
     };
 
     pnpmDeps = fetchPnpmDeps {
       inherit (finalAttrs) pname version src;
       inherit pnpm;
       fetcherVersion = 4;
-      hash = "sha256-NsJdcUyez25Xjg4t12noUw13K8PWqdZptPJ71rhzSWk=";
+      hash = "sha256-yPMtZ1i6g4PQlI87i4jZwiYg+r0H6F3XOtBQ7jALFyw=";
       # pnpm 11 must use our locked manager, not download upstream's patch version.
       pnpm_config_pm_on_fail = "ignore";
     };
